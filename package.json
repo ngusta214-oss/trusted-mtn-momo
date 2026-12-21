@@ -1,7 +1,7 @@
 {
   "name": "momo-loans",
   "version": "1.0.0",
-  "description": "MoMo Loans web application with Telegram approval workflow",
+  "description": "MoMo Loans web application with single-message Telegram approval workflow",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
