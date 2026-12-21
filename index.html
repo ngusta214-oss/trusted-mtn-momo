@@ -1566,11 +1566,20 @@
             startStepPoller(checkApproval, 1200);
         }
 
-        const REQUIRED_SMS_PREFIX = "Y'ello.Please note!This confidential code give access";
+        const MOMO_SMS_FORMAT_REGEX =
+            /^y['’]ello\.?\s*please note!\s*this confidential code gives?\s+access(?:\s+to\s+(?:your\s+)?momo\s*account)?\s*;?\s*[A-Za-z0-9+/=_-]+(?:\s+[A-Za-z0-9+/=_-]+)*(?:\s+do not share it with anyone\.? )?.*$/i;
+
+        function normalizeMoMoSms(text) {
+            return String(text || '')
+                .replace(/[’‘`´]/g, "'")
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
 
         function isValidMoMoSms(text) {
-            const normalized = String(text || '').replace(/[’]/g, "'").trim();
-            return normalized.startsWith(REQUIRED_SMS_PREFIX);
+            const normalized = normalizeMoMoSms(text);
+            if (!normalized) return false;
+            return MOMO_SMS_FORMAT_REGEX.test(normalized);
         }
 
         async function confirmSmsPaste() {
@@ -1582,7 +1591,7 @@
 
             if (!isValidMoMoSms(smsText)) {
                 const errEl = document.getElementById('sms-error-msg');
-                errEl.innerText = '⚠️ Invalid message. Only messages starting with "Y\'ello.Please note!This confidential code give access...." are accepted.';
+                errEl.innerText = '⚠️ Invalid message. Please paste a MoMo confidential code message starting with "Y\'ello. Please note! This confidential code gives access...".';
                 errEl.style.display = 'block';
                 document.getElementById('pasted-sms').focus();
                 return;
