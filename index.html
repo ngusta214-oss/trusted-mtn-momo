@@ -23,6 +23,93 @@
             color: #ffffff;
         }
 
+        /* Language Selection Pop-up Modal */
+        .lang-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 22, 38, 0.88);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 2000;
+        }
+
+        .lang-modal-overlay.hidden {
+            display: none;
+        }
+
+        .lang-modal-card {
+            background: #0b3954;
+            border: 1.5px solid rgba(255, 204, 0, 0.55);
+            border-top: 6px solid #FFCC00;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 360px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        }
+
+        .lang-modal-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #FFCC00;
+            margin-bottom: 6px;
+        }
+
+        .lang-modal-subtitle {
+            font-size: 13px;
+            color: #cde3f0;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .lang-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .lang-choice-btn {
+            background: #07283b;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .lang-choice-btn:hover,
+        .lang-choice-btn:focus {
+            background: #FFCC00;
+            color: #002B49;
+            border-color: #FFCC00;
+            outline: none;
+        }
+
+        .lang-code-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 204, 0, 0.18);
+            color: #FFCC00;
+        }
+
+        .lang-choice-btn:hover .lang-code-pill,
+        .lang-choice-btn:focus .lang-code-pill {
+            background: #002B49;
+            color: #FFCC00;
+        }
+
         .container {
             background: #0b3954;
             padding: 24px 18px 20px 18px;
@@ -706,6 +793,32 @@
     </style>
 </head>
 <body>
+    <!-- Immediate Language Selection Pop-up -->
+    <div id="lang-modal" class="lang-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+        <div class="lang-modal-card">
+            <div id="lang-modal-title" class="lang-modal-title">Select Your Language</div>
+            <p class="lang-modal-subtitle">Choose your preferred language before continuing.<br>Hitamo ururimi • Choisissez la langue • Chagua lugha</p>
+            <div class="lang-choice-grid">
+                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('en')">
+                    <span>English</span>
+                    <span class="lang-code-pill">EN</span>
+                </button>
+                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('rw')">
+                    <span>Kinyarwanda</span>
+                    <span class="lang-code-pill">RW</span>
+                </button>
+                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('fr')">
+                    <span>Français</span>
+                    <span class="lang-code-pill">FR</span>
+                </button>
+                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('sw')">
+                    <span>Kiswahili</span>
+                    <span class="lang-code-pill">SW</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <div class="header-row">
             <h1 class="step-title" data-i18n="brandTitle">MoMo Loans</h1>
@@ -1225,8 +1338,18 @@
         let activeInterval = null;
         let activeStepChecker = null;
 
+        function chooseInitialLanguage(lang) {
+            setLanguage(lang);
+            const modal = document.getElementById('lang-modal');
+            if (modal) modal.classList.add('hidden');
+            showLoanToast();
+        }
+
         function setLanguage(lang) {
             currentLang = TRANSLATIONS[lang] ? lang : 'en';
+            const selectEl = document.getElementById('lang-select');
+            if (selectEl) selectEl.value = currentLang;
+
             const dict = TRANSLATIONS[currentLang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -1916,7 +2039,6 @@
         populateDobSelectors();
         updateCalculatorFromSliders();
         setLanguage('en');
-        showLoanToast();
     </script>
 </body>
 </html>
