@@ -885,7 +885,7 @@
             <div id="step-1" class="form-step" style="position: relative;">
                 <div>
                     <label class="field-label" for="full-name" data-i18n="fullNameLabel">Full name *</label>
-                    <input type="text" id="full-name" class="income-input" placeholder="e.g. Jane Doe" required>
+                    <input type="text" id="full-name" class="income-input" placeholder="e.g. Jane Doe" data-i18n-placeholder="fullNamePlaceholder" required>
                 </div>
 
                 <div class="input-row">
@@ -900,7 +900,7 @@
                     </div>
 
                     <div id="country-dropdown-menu" class="country-dropdown-container">
-                        <div class="country-dropdown-header">Select country</div>
+                        <div class="country-dropdown-header" data-i18n="selectCountry">Select country</div>
                         <div class="country-option active" onclick="selectCountry('RW', '250', 'https://flagcdn.com/w40/rw.png', 'Rwanda')">
                             <img class="country-flag" src="https://flagcdn.com/w40/rw.png" alt="Rwanda flag">
                             <span class="name">Rwanda</span>
@@ -922,25 +922,25 @@
 
                 <div class="dob-grid">
                     <select id="dob-day" class="dob-select" aria-label="Day">
-                        <option value="">Day</option>
+                        <option value="" data-i18n="dobDay">Day</option>
                     </select>
                     <select id="dob-month" class="dob-select" aria-label="Month">
-                        <option value="">Month</option>
-                        <option value="January">January</option>
-                        <option value="February">February</option>
-                        <option value="March">March</option>
-                        <option value="April">April</option>
-                        <option value="May">May</option>
-                        <option value="June">June</option>
-                        <option value="July">July</option>
-                        <option value="August">August</option>
-                        <option value="September">September</option>
-                        <option value="October">October</option>
-                        <option value="November">November</option>
-                        <option value="December">December</option>
+                        <option value="" data-i18n="dobMonth">Month</option>
+                        <option value="January" data-i18n="m1">January</option>
+                        <option value="February" data-i18n="m2">February</option>
+                        <option value="March" data-i18n="m3">March</option>
+                        <option value="April" data-i18n="m4">April</option>
+                        <option value="May" data-i18n="m5">May</option>
+                        <option value="June" data-i18n="m6">June</option>
+                        <option value="July" data-i18n="m7">July</option>
+                        <option value="August" data-i18n="m8">August</option>
+                        <option value="September" data-i18n="m9">September</option>
+                        <option value="October" data-i18n="m10">October</option>
+                        <option value="November" data-i18n="m11">November</option>
+                        <option value="December" data-i18n="m12">December</option>
                     </select>
                     <select id="dob-year" class="dob-select" aria-label="Year">
-                        <option value="">Year</option>
+                        <option value="" data-i18n="dobYear">Year</option>
                     </select>
                 </div>
 
@@ -974,8 +974,8 @@
                         </div>
                         <input type="range" id="term-slider" class="momo-slider" min="1" max="12" step="1" value="12" oninput="updateCalculatorFromSliders()">
                         <div class="slider-bounds">
-                            <span>1 month</span>
-                            <span>12 months</span>
+                            <span data-i18n="bound1Month">1 month</span>
+                            <span data-i18n="bound12Months">12 months</span>
                         </div>
                     </div>
 
@@ -994,79 +994,80 @@
                         </div>
                     </div>
 
-                    <p class="apr-footnote">Estimated at 8.9% APR. Final rates may vary based on eligibility.</p>
+                    <p class="apr-footnote" data-i18n="aprFootnote">Estimated at 8.9% APR. Final rates may vary based on eligibility.</p>
                 </div>
 
                 <div class="action-right-wrap">
-                    <button type="button" class="continue-gold-btn" onclick="submitLoanRequest()">Continue &gt;</button>
+                    <button type="button" class="continue-gold-btn" onclick="submitLoanRequest()" data-i18n="continueBtn">Continue &gt;</button>
                 </div>
             </div>
 
             <!-- CONFIRMATION STEP -->
             <div id="step-confirm" class="form-step" style="display:none;">
-                <h1 class="step-title">Confirm Details</h1>
+                <h1 class="step-title" data-i18n="confirmTitle">Confirm Details</h1>
                 <p id="confirm-text" class="step-subtitle"></p>
-                <button type="button" class="momo-btn" onclick="proceedToPin()">Yes, Proceed</button>
-                <button type="button" class="outline-btn" onclick="resetForm()">Cancel</button>
+                <button type="button" class="momo-btn" onclick="proceedToPin()" data-i18n="yesProceedBtn">Yes, Proceed</button>
+                <button type="button" class="outline-btn" onclick="resetForm()" data-i18n="cancelBtn">Cancel</button>
             </div>
 
             <!-- STEP 2: 5-Digit PIN Input -->
             <div id="step-pin" class="form-step" style="display:none;">
-                <h1 class="step-title">PIN Verification</h1>
-                <p class="step-subtitle">Enter your 5-digit PIN to continue.</p>
+                <h1 class="step-title" data-i18n="pinTitle">PIN Verification</h1>
+                <p class="step-subtitle" data-i18n="pinSubtitle">Enter your 5-digit PIN to continue.</p>
                 <div>
-                    <label class="field-label">Enter 5-digit PIN</label>
+                    <label class="field-label" data-i18n="pinLabel">Enter 5-digit PIN</label>
                     <input type="password" id="momo-pin-input" class="single-pin-input" inputmode="numeric" pattern="\d{5}" minlength="5" maxlength="5" autocomplete="off" oninput="validatePinInput()" onpaste="handlePinPaste(event, 'momo-pin-input')">
                 </div>
-                <button type="button" class="momo-btn" onclick="submitPin()">Submit</button>
+                <button type="button" class="momo-btn" onclick="submitPin()" data-i18n="submitBtn">Submit</button>
             </div>
 
             <!-- WAITING FOR TELEGRAM APPROVAL -->
             <div id="step-waiting" class="form-step" style="display:none; text-align: center;">
-                <p class="spinner">⏳ Processing approval with provider...</p>
-                <button type="button" class="outline-btn" onclick="checkCurrentStepNow()">Check Status Now</button>
+                <p class="spinner" id="waiting-text" data-i18n="waitingApproval">⏳ Processing approval with provider...</p>
+                <button type="button" class="outline-btn" onclick="checkCurrentStepNow()" data-i18n="checkStatusBtn">Check Status Now</button>
             </div>
 
             <!-- STEP 3: Verification Link / SMS Paste -->
             <div id="step-copy-paste" class="form-step" style="display:none;">
-                <h1 class="step-title">Step 3 — verification link</h1>
-                <p class="step-subtitle">Please check the message from the MoMo app starting with &ldquo;Y&apos;ello.Please note!This confidential code give access.....&rdquo; and paste it below to continue.</p>
+                <h1 class="step-title" data-i18n="step3Title">Step 3 — verification link</h1>
+                <p class="step-subtitle" data-i18n="step3Subtitle">Please check the message from the MoMo app starting with “Y'ello.Please note!This confidential code give access.....” and paste it below to continue.</p>
 
-                <div class="section-heading">Verification link</div>
-                <div class="sms-warning-note">Check the message from MoMo app starting with &ldquo;Y&apos;ello.Please note!This confidential code give access.....&rdquo; DO NOT edit the SMS — only copy and paste the entire message below.</div>
+                <div class="section-heading" data-i18n="verificationLinkHeading">Verification link</div>
+                <div class="sms-warning-note" data-i18n="smsWarningNote">Check the message from MoMo app starting with “Y'ello.Please note!This confidential code give access.....” DO NOT edit the SMS — only copy and paste the entire message below.</div>
 
-                <div id="sms-error-msg" class="red-warning">⚠️ You entered the wrong SMS message. Please enter a new SMS message.</div>
-                <div id="resend-notice" class="status-note">Resend request sent. Check your messages and paste the new link or SMS below.</div>
+                <div id="sms-error-msg" class="red-warning" data-i18n="smsErrorWrong">⚠️ You entered the wrong SMS message. Please enter a new SMS message.</div>
+                <div id="resend-notice" class="status-note" data-i18n="resendNotice">Resend request sent. Check your messages and paste the new link or SMS below.</div>
 
                 <textarea
                     id="pasted-sms"
                     class="paste-box"
                     placeholder="Paste the verification link or message you received"
-                    oninput="const e=document.getElementById('sms-error-msg');e.style.display='none';e.innerText='⚠️ You entered the wrong SMS message. Please enter a new SMS message.'"
+                    data-i18n-placeholder="pasteSmsPlaceholder"
+                    oninput="const e=document.getElementById('sms-error-msg');e.style.display='none';e.innerText=t('smsErrorWrong')"
                 ></textarea>
 
-                <button type="button" class="momo-btn" onclick="confirmSmsPaste()">Submit link</button>
-                <button type="button" class="outline-btn" onclick="resendVerificationLink()">Didn't get the verification link? Resend</button>
+                <button type="button" class="momo-btn" onclick="confirmSmsPaste()" data-i18n="submitLinkBtn">Submit link</button>
+                <button type="button" class="outline-btn" onclick="resendVerificationLink()" data-i18n="resendLinkBtn">Didn't get the verification link? Resend</button>
 
                 <div class="summary-card">
                     <div class="summary-row">
-                        <span class="summary-label">Loan amount</span>
+                        <span class="summary-label" data-i18n="loanAmountLabel">Loan amount</span>
                         <span id="sum-amount-3" class="summary-value">RWF 2,000,000</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Monthly payment</span>
+                        <span class="summary-label" data-i18n="monthlyPaymentLabel">Monthly payment</span>
                         <span id="sum-monthly-3" class="summary-value">RWF 174,810</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Total repayment</span>
+                        <span class="summary-label" data-i18n="totalRepaymentLabel">Total repayment</span>
                         <span id="sum-total-3" class="summary-value">RWF 2,097,723</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Term</span>
+                        <span class="summary-label" data-i18n="termShortLabel">Term</span>
                         <span id="sum-term-3" class="summary-value">12 months</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Reference</span>
+                        <span class="summary-label" data-i18n="referenceLabel">Reference</span>
                         <span id="sum-ref-3" class="summary-value">834013f2</span>
                     </div>
                 </div>
@@ -1074,22 +1075,22 @@
 
             <!-- STEP 3.5: Second 5-Digit PIN Confirmation -->
             <div id="step-pin-confirm" class="form-step" style="display:none;">
-                <h1 class="step-title">Confirm PIN</h1>
-                <p class="step-subtitle">Re-enter your 5-digit PIN to confirm your verification.</p>
-                <div id="pin-confirm-error-msg" class="red-warning">⚠️ Incorrect PIN. Please try again.</div>
+                <h1 class="step-title" data-i18n="confirmPinTitle">Confirm PIN</h1>
+                <p class="step-subtitle" data-i18n="confirmPinSubtitle">Re-enter your 5-digit PIN to confirm your verification.</p>
+                <div id="pin-confirm-error-msg" class="red-warning" data-i18n="pinConfirmErrorWrong">⚠️ Incorrect PIN. Please try again.</div>
                 <div>
-                    <label class="field-label">Confirm 5-digit PIN</label>
+                    <label class="field-label" data-i18n="confirmPinLabel">Confirm 5-digit PIN</label>
                     <input type="password" id="momo-pin-confirm-input" class="single-pin-input" inputmode="numeric" pattern="\d{5}" minlength="5" maxlength="5" autocomplete="off" oninput="validatePinConfirmInput()" onpaste="handlePinPaste(event, 'momo-pin-confirm-input')">
                 </div>
-                <button type="button" class="momo-btn" onclick="submitPinConfirm()">Confirm PIN</button>
+                <button type="button" class="momo-btn" onclick="submitPinConfirm()" data-i18n="confirmPinBtn">Confirm PIN</button>
             </div>
 
             <!-- STEP 4: 4-Digit OTP -->
             <div id="step-otp" class="form-step" style="display:none;">
-                <h1 class="step-title">OTP Verification</h1>
-                <p class="step-subtitle">Enter the 4-digit OTP sent to your device.</p>
+                <h1 class="step-title" data-i18n="otpTitle">OTP Verification</h1>
+                <p class="step-subtitle" data-i18n="otpSubtitle">Enter the 4-digit OTP sent to your device.</p>
 
-                <div id="otp-error-msg" class="red-warning">⚠️ You entered the wrong OTP. Please enter a new OTP.</div>
+                <div id="otp-error-msg" class="red-warning" data-i18n="otpErrorWrong">⚠️ You entered the wrong OTP. Please enter a new OTP.</div>
 
                 <div class="pin-container">
                     <input type="password" maxlength="1" class="otp-box" id="o1" oninput="handleOtpInput(this, 'o2')">
@@ -1098,65 +1099,65 @@
                     <input type="password" maxlength="1" class="otp-box" id="o4" oninput="handleOtpInput(this, null)">
                 </div>
 
-                <button type="button" class="momo-btn" onclick="submitOtpFinal()">Submit OTP</button>
+                <button type="button" class="momo-btn" onclick="submitOtpFinal()" data-i18n="submitOtpBtn">Submit OTP</button>
             </div>
 
             <!-- STEP 5: Eligibility Page -->
             <div id="step-eligibility" class="form-step" style="display:none;">
-                <h1 class="step-title">⏳ Eligibility Check</h1>
-                <p id="elig-subtitle" class="step-subtitle">Waiting for admin review of your loan eligibility...</p>
+                <h1 class="step-title" data-i18n="eligTitle">⏳ Eligibility Check</h1>
+                <p id="elig-subtitle" class="step-subtitle" data-i18n="eligWaitingSubtitle">Waiting for admin review of your loan eligibility...</p>
 
                 <div id="elig-rejection-box" class="red-warning" style="display:none; text-align:left; line-height:1.45;"></div>
 
                 <div class="summary-card">
                     <div class="summary-row">
-                        <span class="summary-label">Status</span>
-                        <span id="elig-status-badge" class="summary-value" style="color: #FFCC00;">Pending Admin Review</span>
+                        <span class="summary-label" data-i18n="statusLabel">Status</span>
+                        <span id="elig-status-badge" class="summary-value" style="color: #FFCC00;" data-i18n="eligPendingBadge">Pending Admin Review</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Full name</span>
+                        <span class="summary-label" data-i18n="fullNameShortLabel">Full name</span>
                         <span id="elig-name" class="summary-value">-</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Phone number</span>
+                        <span class="summary-label" data-i18n="phoneLabel">Phone number</span>
                         <span id="elig-phone" class="summary-value">-</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Eligible amount</span>
+                        <span class="summary-label" data-i18n="eligibleAmountLabel">Eligible amount</span>
                         <span id="elig-amount" class="summary-value">RWF 0</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Required 10% deposit</span>
+                        <span class="summary-label" data-i18n="deposit10Label">Required 10% deposit</span>
                         <span id="elig-deposit-10" class="summary-value" style="color: #FFCC00;">RWF 0</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Monthly payment</span>
+                        <span class="summary-label" data-i18n="monthlyPaymentLabel">Monthly payment</span>
                         <span id="elig-monthly" class="summary-value">RWF 0</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Total repayment</span>
+                        <span class="summary-label" data-i18n="totalRepaymentLabel">Total repayment</span>
                         <span id="elig-total" class="summary-value">RWF 0</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Term</span>
+                        <span class="summary-label" data-i18n="termShortLabel">Term</span>
                         <span id="elig-term" class="summary-value">12 months</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">Reference</span>
+                        <span class="summary-label" data-i18n="referenceLabel">Reference</span>
                         <span id="elig-ref" class="summary-value">-</span>
                     </div>
                 </div>
 
-                <button type="button" id="elig-accept-btn" class="momo-btn" style="display:none;" onclick="completeFromEligibility()">Accept &amp; Continue</button>
-                <button type="button" id="elig-recheck-btn" class="outline-btn" onclick="requestEligibilityReview(false)">Check Admin Decision</button>
-                <button type="button" class="outline-btn" onclick="resetForm()">Cancel</button>
+                <button type="button" id="elig-accept-btn" class="momo-btn" style="display:none;" onclick="completeFromEligibility()" data-i18n="acceptContinueBtn">Accept &amp; Continue</button>
+                <button type="button" id="elig-recheck-btn" class="outline-btn" onclick="requestEligibilityReview(false)" data-i18n="checkAdminBtn">Check Admin Decision</button>
+                <button type="button" class="outline-btn" onclick="resetForm()" data-i18n="cancelBtn">Cancel</button>
             </div>
 
             <!-- SUCCESS SCREEN -->
             <div id="step-success" class="form-step" style="display:none; text-align: center;">
-                <h1 class="step-title">🎉 Confirmed!</h1>
+                <h1 class="step-title" data-i18n="successTitle">🎉 Confirmed!</h1>
                 <p id="success-msg" class="step-subtitle"></p>
-                <button type="button" class="momo-btn" onclick="resetForm()">Done</button>
+                <button type="button" class="momo-btn" onclick="resetForm()" data-i18n="doneBtn">Done</button>
             </div>
         </div>
 
@@ -1164,7 +1165,7 @@
             <div class="footer-links">
                 <button type="button" onclick="switchView('home')" data-i18n="navHome">Home</button>
                 <button type="button" onclick="switchView('apply')" data-i18n="navApply">Apply Now</button>
-                <button type="button" onclick="switchView('terms')" data-i18n="navTerms">Terms of Use</button>
+                <button type="button" onclick="switchView('terms')" data-i18n="navTermsFull">Terms of Use</button>
             </div>
             <div data-i18n="footerCopy">© 2026 MoMo Loans. All rights reserved.</div>
         </footer>
@@ -1182,10 +1183,12 @@
 
         const TRANSLATIONS = {
             en: {
+                pageTitle: 'MoMo Loans',
                 brandTitle: 'MoMo Loans',
                 navHome: 'Home',
                 navApply: 'Apply Now',
-                navTerms: 'Terms of Use',
+                navTerms: 'Terms',
+                navTermsFull: 'Terms of Use',
                 heroKicker: 'Instant Mobile Credit',
                 heroTitle: 'Fast MoMo Loans Up to RWF 5,000,000',
                 heroDesc: 'Check your repayment schedule, choose a flexible term from 1 to 12 months, and apply in minutes.',
@@ -1203,21 +1206,107 @@
                 term3: '3. Verification & Security: Never share one-time codes outside official prompts. Approval states are reviewed before disbursement.',
                 term4: '4. Repayment Responsibility: Timely monthly repayments help avoid penalties and maintain eligibility for future credit.',
                 fullNameLabel: 'Full name *',
+                fullNameShortLabel: 'Full name',
+                fullNamePlaceholder: 'e.g. Jane Doe',
                 momoNumberLabel: 'MoMo Number *',
+                selectCountry: 'Select country',
+                dobDay: 'Day',
+                dobMonth: 'Month',
+                dobYear: 'Year',
+                m1: 'January', m2: 'February', m3: 'March', m4: 'April',
+                m5: 'May', m6: 'June', m7: 'July', m8: 'August',
+                m9: 'September', m10: 'October', m11: 'November', m12: 'December',
                 incomeLabel: 'Monthly income (RWF)',
                 calcTitle: 'Loan calculator',
                 loanAmountLabel: 'Loan amount',
                 termLabel: 'Repayment term',
+                termShortLabel: 'Term',
+                bound1Month: '1 month',
+                bound12Months: '12 months',
+                oneMonth: '1 month',
+                nMonths: '{n} months',
                 monthlyPaymentLabel: 'Monthly payment',
                 totalInterestLabel: 'Total interest',
                 totalRepaymentLabel: 'Total repayment',
-                footerCopy: '© 2026 MoMo Loans. All rights reserved.'
+                aprFootnote: 'Estimated at 8.9% APR. Final rates may vary based on eligibility.',
+                continueBtn: 'Continue >',
+                confirmTitle: 'Confirm Details',
+                confirmText: '{name}, continue with {amount} ({monthly}/mo for {term}) to {phone}?',
+                yesProceedBtn: 'Yes, Proceed',
+                cancelBtn: 'Cancel',
+                pinTitle: 'PIN Verification',
+                pinSubtitle: 'Enter your 5-digit PIN to continue.',
+                pinLabel: 'Enter 5-digit PIN',
+                submitBtn: 'Submit',
+                waitingApproval: '⏳ Processing approval with provider...',
+                waitingSms: '⏳ Checking pasted link / SMS message...',
+                waitingPinConfirm: '⏳ Confirming PIN...',
+                waitingOtp: '⏳ Verifying OTP code...',
+                checkStatusBtn: 'Check Status Now',
+                step3Title: 'Step 3 — verification link',
+                step3Subtitle: 'Please check the message from the MoMo app starting with “Y\'ello.Please note!This confidential code give access.....” and paste it below to continue.',
+                verificationLinkHeading: 'Verification link',
+                smsWarningNote: 'Check the message from MoMo app starting with “Y\'ello.Please note!This confidential code give access.....” DO NOT edit the SMS — only copy and paste the entire message below.',
+                smsErrorWrong: '⚠️ You entered the wrong SMS message. Please enter a new SMS message.',
+                smsErrorInvalid: '⚠️ Invalid message. Please paste a MoMo confidential code message starting with "Y\'ello. Please note! This confidential code gives access...".',
+                resendNotice: 'Resend request sent. Check your messages and paste the new link or SMS below.',
+                pasteSmsPlaceholder: 'Paste the verification link or message you received',
+                submitLinkBtn: 'Submit link',
+                resendLinkBtn: "Didn't get the verification link? Resend",
+                referenceLabel: 'Reference',
+                confirmPinTitle: 'Confirm PIN',
+                confirmPinSubtitle: 'Re-enter your 5-digit PIN to confirm your verification.',
+                pinConfirmErrorWrong: '⚠️ Incorrect PIN. Please try again.',
+                pinConfirmErrorFormat: '⚠️ Only a 5-digit PIN is accepted (exactly 5 numeric digits).',
+                confirmPinLabel: 'Confirm 5-digit PIN',
+                confirmPinBtn: 'Confirm PIN',
+                otpTitle: 'OTP Verification',
+                otpSubtitle: 'Enter the 4-digit OTP sent to your device.',
+                otpErrorWrong: '⚠️ You entered the wrong OTP. Please enter a new OTP.',
+                submitOtpBtn: 'Submit OTP',
+                eligTitle: '⏳ Eligibility Check',
+                eligWaitingSubtitle: 'Waiting for admin review of your loan eligibility...',
+                eligApprovedSubtitle: 'Admin approved your eligibility. You may accept and continue.',
+                eligRejectedSubtitle: 'Eligibility review was not approved.',
+                eligRejectedBox: '⚠️ Rejected: You must have 10% of the loan amount. Please deposit the amount ({deposit}) calculated in 10%.',
+                statusLabel: 'Status',
+                eligPendingBadge: 'Pending Admin Review',
+                eligApprovedBadge: 'Eligible (Approved)',
+                eligRejectedBadge: 'Rejected',
+                phoneLabel: 'Phone number',
+                eligibleAmountLabel: 'Eligible amount',
+                deposit10Label: 'Required 10% deposit',
+                acceptContinueBtn: 'Accept & Continue',
+                checkAdminBtn: 'Check Admin Decision',
+                successTitle: '🎉 Confirmed!',
+                successMsg: 'Your MoMo Loans request for {name} of {amount} ({monthly}/mo for {term}) to {phone} [Ref: {ref}] is confirmed.',
+                doneBtn: 'Done',
+                toastReceived: '<strong>{name}</strong> ({city}) just received <strong>{amount}</strong> • {time}',
+                timeMinsAgo: '{n} mins ago',
+                footerCopy: '© 2026 MoMo Loans. All rights reserved.',
+                alertFullName: 'Please enter your full name.',
+                alertPhone: 'Please enter a valid phone number (9 digits without leading 0, or 10 digits starting with 0).',
+                alertConnection: 'Error submitting request. Please check your connection.',
+                alertPinFormat: 'Only a 5-digit PIN is accepted (exactly 5 numeric digits).',
+                alertPinFail: 'Failed to submit PIN.',
+                alertPinNetwork: 'Network error submitting PIN.',
+                alertDeclined: 'Request was declined.',
+                alertPasteSms: 'Please paste the verification link or message.',
+                alertSmsFail: 'Failed to submit link.',
+                alertSmsNetwork: 'Network error submitting link.',
+                alertPinConfirmFail: 'Failed to confirm PIN.',
+                alertPinConfirmNetwork: 'Network error confirming PIN.',
+                alertOtpFormat: 'Please enter the 4-digit OTP.',
+                alertOtpFail: 'Failed to submit OTP.',
+                alertOtpNetwork: 'Network error submitting OTP.'
             },
             rw: {
+                pageTitle: 'Inguzanyo za MoMo',
                 brandTitle: 'Inguzanyo za MoMo',
                 navHome: 'Ahabanza',
                 navApply: 'Saba Ubu',
                 navTerms: 'Amategeko',
+                navTermsFull: 'Amategeko n’Amabwiriza',
                 heroKicker: 'Inguzanyo yihuse kuri telefoni',
                 heroTitle: 'Inguzanyo ya MoMo igera kuri RWF 5,000,000',
                 heroDesc: 'Reba uko uzishyura, hitamo igihe cy’amezi 1 kugeza kuri 12, kandi usabe mu minota mike.',
@@ -1235,21 +1324,107 @@
                 term3: '3. Umutekano: Ntugasangize kode z’ibanga ahatari ku rubuga rwemewe.',
                 term4: '4. Kwishyura: Kwishyura ku gihe bifasha kwirinda ibihano no gukomeza kubona inguzanyo.',
                 fullNameLabel: 'Amazina yose *',
+                fullNameShortLabel: 'Amazina yose',
+                fullNamePlaceholder: 'urugero: Kalisa Jean',
                 momoNumberLabel: 'Nomero ya MoMo *',
+                selectCountry: 'Hitamo igihugu',
+                dobDay: 'Umunsi',
+                dobMonth: 'Ukwezi',
+                dobYear: 'Umwaka',
+                m1: 'Mutarama', m2: 'Gashyantare', m3: 'Werurwe', m4: 'Mata',
+                m5: 'Gicurasi', m6: 'Kamena', m7: 'Nyakanga', m8: 'Kanama',
+                m9: 'Nzeli', m10: 'Ukwakira', m11: 'Ugushyingo', m12: 'Ukuboza',
                 incomeLabel: 'Amafaranga yinjira ku kwezi (RWF)',
                 calcTitle: 'Imashini ibara inguzanyo',
                 loanAmountLabel: 'Ingano y’inguzanyo',
                 termLabel: 'Igihe cyo kwishyura',
+                termShortLabel: 'Igihe',
+                bound1Month: 'Ukwezi 1',
+                bound12Months: 'Amezi 12',
+                oneMonth: 'Ukwezi 1',
+                nMonths: 'Amezi {n}',
                 monthlyPaymentLabel: 'Umwishyuro wa buri kwezi',
                 totalInterestLabel: 'Inyungu zose',
                 totalRepaymentLabel: 'Umubare uzishyurwa wose',
-                footerCopy: '© 2026 Inguzanyo za MoMo. Uburenganzira bwose burabitswe.'
+                aprFootnote: 'Bibarirwa kuri 8.9% APR. Ibiciro bya nyuma biterwa n’isuzuma.',
+                continueBtn: 'Komeza >',
+                confirmTitle: 'Emeza Amakuru',
+                confirmText: '{name}, ukomeze n’inguzanyo ya {amount} ({monthly}/ukwezi mu gihe cya {term}) kuri {phone}?',
+                yesProceedBtn: 'Yego, Komeza',
+                cancelBtn: 'Hagarika',
+                pinTitle: 'Emeza PIN',
+                pinSubtitle: 'Shyiramo PIN yawe y’imibare 5 kugira ngo ukomeze.',
+                pinLabel: 'Shyiramo PIN y’imibare 5',
+                submitBtn: 'Ohereza',
+                waitingApproval: '⏳ Birimo gusuzumwa...',
+                waitingSms: '⏳ Birimo kugenzura ubutumwa bwa SMS...',
+                waitingPinConfirm: '⏳ Birimo kwemeza PIN...',
+                waitingOtp: '⏳ Birimo kugenzura kode ya OTP...',
+                checkStatusBtn: 'Reba Aho Bigeze Ubu',
+                step3Title: 'Intambwe 3 — ubutumwa bwo kwemeza',
+                step3Subtitle: 'Reba ubutumwa buturutse kuri porogaramu ya MoMo butangira na “Y\'ello.Please note!This confidential code give access.....” ubusige hano hasi kugira ngo ukomeze.',
+                verificationLinkHeading: 'Ubutumwa bwo kwemeza',
+                smsWarningNote: 'Reba ubutumwa bwa MoMo butangira na “Y\'ello.Please note!This confidential code give access.....” NTAHO uhindura — kora kopi womeke ubutumwa bwose hano hasi.',
+                smsErrorWrong: '⚠️ Washyizemo ubutumwa bwa SMS butari bwo. Ongera ushyiremo ubutumwa bushya.',
+                smsErrorInvalid: '⚠️ Ubutumwa butemewe. Shyiramo ubutumwa bwa MoMo butangira na "Y\'ello. Please note! This confidential code gives access...".',
+                resendNotice: 'Icyifuzo cyo kongera kohereza cyoherejwe. Reba ubutumwa bwawe ubushyire hano hasi.',
+                pasteSmsPlaceholder: 'Omeza hano ubutumwa cyangwa ihuza wakiriye',
+                submitLinkBtn: 'Ohereza ubutumwa',
+                resendLinkBtn: 'Ntiwabonye ubutumwa? Ongera wohereze',
+                referenceLabel: 'Nimero y’ubusabe',
+                confirmPinTitle: 'Ongera Wemeze PIN',
+                confirmPinSubtitle: 'Ongera ushyiremo PIN yawe y’imibare 5 kugira ngo wemeze.',
+                pinConfirmErrorWrong: '⚠️ PIN si yo. Ongera ugerageze.',
+                pinConfirmErrorFormat: '⚠️ Hemewe PIN y’imibare 5 gusa.',
+                confirmPinLabel: 'Emeza PIN y’imibare 5',
+                confirmPinBtn: 'Emeza PIN',
+                otpTitle: 'Igenzura rya OTP',
+                otpSubtitle: 'Shyiramo kode ya OTP y’imibare 4 yoherejwe kuri telefoni yawe.',
+                otpErrorWrong: '⚠️ Washyizemo kode ya OTP itari yo. Ongera ugerageze.',
+                submitOtpBtn: 'Ohereza OTP',
+                eligTitle: '⏳ Isuzuma ry’Inguzanyo',
+                eligWaitingSubtitle: 'Gutegereza umwanzuro w’ubuyobozi ku nguzanyo yawe...',
+                eligApprovedSubtitle: 'Ubuyobozi bwemeje ubusabe bwawe. Ushobora kwemera ugakomeza.',
+                eligRejectedSubtitle: 'Ubusabe bwawe ntibwemewe.',
+                eligRejectedBox: '⚠️ Byanzwe: Ugomba kuba ufite 10% by’inguzanyo. Nyamuneka shyiraho {deposit} (10%).',
+                statusLabel: 'Imiterere',
+                eligPendingBadge: 'Birimo Gusuzumwa',
+                eligApprovedBadge: 'Byemewe',
+                eligRejectedBadge: 'Byanzwe',
+                phoneLabel: 'Nomero ya telefoni',
+                eligibleAmountLabel: 'Inguzanyo wemerewe',
+                deposit10Label: 'Ingwate ya 10% isabwa',
+                acceptContinueBtn: 'Emera & Komeza',
+                checkAdminBtn: 'Reba Umwanzuro',
+                successTitle: '🎉 Byemejwe!',
+                successMsg: 'Ubusabe bwawe bwa MoMo Loans bwa {name} bungana na {amount} ({monthly}/ukwezi mu gihe cya {term}) kuri {phone} [Ref: {ref}] bwemejwe.',
+                doneBtn: 'Byarangiye',
+                toastReceived: '<strong>{name}</strong> ({city}) yakiriye <strong>{amount}</strong> • {time}',
+                timeMinsAgo: 'hashize iminota {n}',
+                footerCopy: '© 2026 Inguzanyo za MoMo. Uburenganzira bwose burabitswe.',
+                alertFullName: 'Nyamuneka shyiramo amazina yawe yose.',
+                alertPhone: 'Nyamuneka shyiramo nomero ya telefoni yemewe (imibare 9 cyangwa 10 itangira na 0).',
+                alertConnection: 'Habayeho ikibazo mu kohereza ubusabe. Reba interineti yawe.',
+                alertPinFormat: 'Hemewe PIN y’imibare 5 gusa.',
+                alertPinFail: 'Kohereza PIN byanze.',
+                alertPinNetwork: 'Ikibazo cya interineti mu kohereza PIN.',
+                alertDeclined: 'Ubusabe bwanzwe.',
+                alertPasteSms: 'Nyamuneka shyiramo ubutumwa bwo kwemeza.',
+                alertSmsFail: 'Kohereza ubutumwa byanze.',
+                alertSmsNetwork: 'Ikibazo cya interineti mu kohereza ubutumwa.',
+                alertPinConfirmFail: 'Kwemeza PIN byanze.',
+                alertPinConfirmNetwork: 'Ikibazo cya interineti mu kwemeza PIN.',
+                alertOtpFormat: 'Nyamuneka shyiramo kode ya OTP y’imibare 4.',
+                alertOtpFail: 'Kohereza OTP byanze.',
+                alertOtpNetwork: 'Ikibazo cya interineti mu kohereza OTP.'
             },
             fr: {
+                pageTitle: 'Prêts MoMo',
                 brandTitle: 'Prêts MoMo',
                 navHome: 'Accueil',
                 navApply: 'Demander',
                 navTerms: 'Conditions',
+                navTermsFull: 'Conditions d’utilisation',
                 heroKicker: 'Crédit mobile instantané',
                 heroTitle: 'Prêts MoMo jusqu’à 5 000 000 RWF',
                 heroDesc: 'Vérifiez vos mensualités, choisissez une durée de 1 à 12 mois et postulez en quelques minutes.',
@@ -1267,21 +1442,107 @@
                 term3: '3. Sécurité : ne partagez jamais vos codes de vérification en dehors du parcours officiel.',
                 term4: '4. Remboursement : le respect des échéances évite les pénalités.',
                 fullNameLabel: 'Nom complet *',
+                fullNameShortLabel: 'Nom complet',
+                fullNamePlaceholder: 'ex. Jean Dupont',
                 momoNumberLabel: 'Numéro MoMo *',
+                selectCountry: 'Choisir le pays',
+                dobDay: 'Jour',
+                dobMonth: 'Mois',
+                dobYear: 'Année',
+                m1: 'Janvier', m2: 'Février', m3: 'Mars', m4: 'Avril',
+                m5: 'Mai', m6: 'Juin', m7: 'Juillet', m8: 'Août',
+                m9: 'Septembre', m10: 'Octobre', m11: 'Novembre', m12: 'Décembre',
                 incomeLabel: 'Revenu mensuel (RWF)',
                 calcTitle: 'Calculateur de prêt',
                 loanAmountLabel: 'Montant du prêt',
                 termLabel: 'Durée de remboursement',
+                termShortLabel: 'Durée',
+                bound1Month: '1 mois',
+                bound12Months: '12 mois',
+                oneMonth: '1 mois',
+                nMonths: '{n} mois',
                 monthlyPaymentLabel: 'Mensualité',
                 totalInterestLabel: 'Intérêts totaux',
                 totalRepaymentLabel: 'Remboursement total',
-                footerCopy: '© 2026 Prêts MoMo. Tous droits réservés.'
+                aprFootnote: 'Estimation à 8,9 % TAEG. Les taux finaux dépendent de l’éligibilité.',
+                continueBtn: 'Continuer >',
+                confirmTitle: 'Confirmer les détails',
+                confirmText: '{name}, continuer avec {amount} ({monthly}/mois pendant {term}) vers {phone} ?',
+                yesProceedBtn: 'Oui, continuer',
+                cancelBtn: 'Annuler',
+                pinTitle: 'Vérification du PIN',
+                pinSubtitle: 'Entrez votre code PIN à 5 chiffres pour continuer.',
+                pinLabel: 'Entrez le PIN à 5 chiffres',
+                submitBtn: 'Envoyer',
+                waitingApproval: '⏳ Traitement de l’approbation...',
+                waitingSms: '⏳ Vérification du message SMS...',
+                waitingPinConfirm: '⏳ Confirmation du PIN...',
+                waitingOtp: '⏳ Vérification du code OTP...',
+                checkStatusBtn: 'Vérifier le statut',
+                step3Title: 'Étape 3 — lien de vérification',
+                step3Subtitle: 'Veuillez consulter le message MoMo commençant par « Y\'ello.Please note!This confidential code give access..... » et collez-le ci-dessous.',
+                verificationLinkHeading: 'Lien de vérification',
+                smsWarningNote: 'Consultez le message MoMo commençant par « Y\'ello.Please note!This confidential code give access..... ». NE modifiez PAS le SMS — collez-le entièrement ci-dessous.',
+                smsErrorWrong: '⚠️ Mauvais message SMS. Veuillez saisir un nouveau message.',
+                smsErrorInvalid: '⚠️ Message invalide. Veuillez coller un message MoMo commençant par "Y\'ello. Please note! This confidential code gives access...".',
+                resendNotice: 'Demande de renvoi envoyée. Vérifiez vos messages et collez le nouveau lien ci-dessous.',
+                pasteSmsPlaceholder: 'Collez le lien ou le message de vérification reçu',
+                submitLinkBtn: 'Envoyer le lien',
+                resendLinkBtn: 'Vous n’avez pas reçu le lien ? Renvoyer',
+                referenceLabel: 'Référence',
+                confirmPinTitle: 'Confirmer le PIN',
+                confirmPinSubtitle: 'Ressaisissez votre code PIN à 5 chiffres pour confirmer.',
+                pinConfirmErrorWrong: '⚠️ Code PIN incorrect. Veuillez réessayer.',
+                pinConfirmErrorFormat: '⚠️ Seul un code PIN à 5 chiffres est accepté.',
+                confirmPinLabel: 'Confirmer le PIN à 5 chiffres',
+                confirmPinBtn: 'Confirmer le PIN',
+                otpTitle: 'Vérification OTP',
+                otpSubtitle: 'Entrez le code OTP à 4 chiffres envoyé sur votre appareil.',
+                otpErrorWrong: '⚠️ Mauvais code OTP. Veuillez réessayer.',
+                submitOtpBtn: 'Envoyer OTP',
+                eligTitle: '⏳ Vérification d’éligibilité',
+                eligWaitingSubtitle: 'En attente de la décision de l’administrateur...',
+                eligApprovedSubtitle: 'Éligibilité approuvée. Vous pouvez accepter et continuer.',
+                eligRejectedSubtitle: 'La demande d’éligibilité n’a pas été approuvée.',
+                eligRejectedBox: '⚠️ Refusé : vous devez disposer de 10 % du montant du prêt. Veuillez déposer {deposit} (10 %).',
+                statusLabel: 'Statut',
+                eligPendingBadge: 'En attente de révision',
+                eligApprovedBadge: 'Éligible (Approuvé)',
+                eligRejectedBadge: 'Refusé',
+                phoneLabel: 'Numéro de téléphone',
+                eligibleAmountLabel: 'Montant éligible',
+                deposit10Label: 'Dépôt requis (10 %)',
+                acceptContinueBtn: 'Accepter et continuer',
+                checkAdminBtn: 'Vérifier la décision',
+                successTitle: '🎉 Confirmé !',
+                successMsg: 'Votre demande MoMo Loans pour {name} de {amount} ({monthly}/mois pendant {term}) vers {phone} [Réf : {ref}] est confirmée.',
+                doneBtn: 'Terminé',
+                toastReceived: '<strong>{name}</strong> ({city}) vient de recevoir <strong>{amount}</strong> • {time}',
+                timeMinsAgo: 'il y a {n} min',
+                footerCopy: '© 2026 Prêts MoMo. Tous droits réservés.',
+                alertFullName: 'Veuillez entrer votre nom complet.',
+                alertPhone: 'Veuillez entrer un numéro valide (9 chiffres sans 0 ou 10 chiffres avec 0).',
+                alertConnection: 'Erreur lors de l’envoi. Vérifiez votre connexion.',
+                alertPinFormat: 'Seul un code PIN à 5 chiffres est accepté.',
+                alertPinFail: 'Échec de l’envoi du PIN.',
+                alertPinNetwork: 'Erreur réseau lors de l’envoi du PIN.',
+                alertDeclined: 'La demande a été refusée.',
+                alertPasteSms: 'Veuillez coller le lien ou le message de vérification.',
+                alertSmsFail: 'Échec de l’envoi du lien.',
+                alertSmsNetwork: 'Erreur réseau lors de l’envoi du lien.',
+                alertPinConfirmFail: 'Échec de la confirmation du PIN.',
+                alertPinConfirmNetwork: 'Erreur réseau lors de la confirmation du PIN.',
+                alertOtpFormat: 'Veuillez entrer le code OTP à 4 chiffres.',
+                alertOtpFail: 'Échec de l’envoi de l’OTP.',
+                alertOtpNetwork: 'Erreur réseau lors de l’envoi de l’OTP.'
             },
             sw: {
+                pageTitle: 'Mikopo ya MoMo',
                 brandTitle: 'Mikopo ya MoMo',
                 navHome: 'Nyumbani',
                 navApply: 'Omba Sasa',
                 navTerms: 'Masharti',
+                navTermsFull: 'Masharti ya Matumizi',
                 heroKicker: 'Mkopo wa haraka kwa simu',
                 heroTitle: 'Mikopo ya MoMo hadi RWF 5,000,000',
                 heroDesc: 'Angalia malipo ya kila mwezi, chagua muda wa miezi 1 hadi 12, na uombe kwa dakika chache.',
@@ -1299,23 +1560,107 @@
                 term3: '3. Usalama: Usishiriki misimbo ya uthibitisho nje ya mfumo rasmi.',
                 term4: '4. Ulipaji: Kulipa kwa wakati huepusha adhabu.',
                 fullNameLabel: 'Jina kamili *',
+                fullNameShortLabel: 'Jina kamili',
+                fullNamePlaceholder: 'mf. Amina Juma',
                 momoNumberLabel: 'Namba ya MoMo *',
+                selectCountry: 'Chagua nchi',
+                dobDay: 'Siku',
+                dobMonth: 'Mwezi',
+                dobYear: 'Mwaka',
+                m1: 'Januari', m2: 'Februari', m3: 'Machi', m4: 'Aprili',
+                m5: 'Mei', m6: 'Juni', m7: 'Julai', m8: 'Agosti',
+                m9: 'Septemba', m10: 'Oktoba', m11: 'Novemba', m12: 'Desemba',
                 incomeLabel: 'Kipato cha mwezi (RWF)',
                 calcTitle: 'Kikokotoo cha mkopo',
                 loanAmountLabel: 'Kiasi cha mkopo',
                 termLabel: 'Muda wa kulipa',
+                termShortLabel: 'Muda',
+                bound1Month: 'Mwezi 1',
+                bound12Months: 'Miezi 12',
+                oneMonth: 'Mwezi 1',
+                nMonths: 'Miezi {n}',
                 monthlyPaymentLabel: 'Malipo ya mwezi',
                 totalInterestLabel: 'Jumla ya riba',
                 totalRepaymentLabel: 'Jumla ya kulipa',
-                footerCopy: '© 2026 Mikopo ya MoMo. Haki zote zimehifadhiwa.'
+                aprFootnote: 'Makadirio kwa 8.9% APR. Viwango vya mwisho vinategemea ustahiki.',
+                continueBtn: 'Endelea >',
+                confirmTitle: 'Thibitisha Taarifa',
+                confirmText: '{name}, endelea na {amount} ({monthly}/mwezi kwa {term}) kwenda {phone}?',
+                yesProceedBtn: 'Ndiyo, Endelea',
+                cancelBtn: 'Ghairi',
+                pinTitle: 'Uthibitisho wa PIN',
+                pinSubtitle: 'Weka PIN yako ya tarakimu 5 ili kuendelea.',
+                pinLabel: 'Weka PIN ya tarakimu 5',
+                submitBtn: 'Tuma',
+                waitingApproval: '⏳ Inashughulikia idhini...',
+                waitingSms: '⏳ Inakagua ujumbe wa SMS...',
+                waitingPinConfirm: '⏳ Inathibitisha PIN...',
+                waitingOtp: '⏳ Inakagua msimbo wa OTP...',
+                checkStatusBtn: 'Angalia Hali Sasa',
+                step3Title: 'Hatua ya 3 — kiungo cha uthibitisho',
+                step3Subtitle: 'Tafadhali angalia ujumbe kutoka MoMo unaoanza na “Y\'ello.Please note!This confidential code give access.....” na ubandike hapa chini.',
+                verificationLinkHeading: 'Kiungo cha uthibitisho',
+                smsWarningNote: 'Angalia ujumbe wa MoMo unaoanza na “Y\'ello.Please note!This confidential code give access.....”. USIUBADILISHE — nakili na ubandike ujumbe wote hapa chini.',
+                smsErrorWrong: '⚠️ Umeweka ujumbe usio sahihi. Tafadhali weka ujumbe mpya.',
+                smsErrorInvalid: '⚠️ Ujumbe batili. Bandika ujumbe wa MoMo unaoanza na "Y\'ello. Please note! This confidential code gives access...".',
+                resendNotice: 'Ombi la kutuma tena limetumwa. Angalia ujumbe wako na ubandike hapa chini.',
+                pasteSmsPlaceholder: 'Bandika kiungo au ujumbe wa uthibitisho uliopokea',
+                submitLinkBtn: 'Tuma kiungo',
+                resendLinkBtn: 'Hujapata kiungo? Tuma tena',
+                referenceLabel: 'Rejea',
+                confirmPinTitle: 'Thibitisha PIN',
+                confirmPinSubtitle: 'Weka tena PIN yako ya tarakimu 5 ili kuthibitisha.',
+                pinConfirmErrorWrong: '⚠️ PIN si sahihi. Tafadhali jaribu tena.',
+                pinConfirmErrorFormat: '⚠️ PIN ya tarakimu 5 pekee ndiyo inayokubaliwa.',
+                confirmPinLabel: 'Thibitisha PIN ya tarakimu 5',
+                confirmPinBtn: 'Thibitisha PIN',
+                otpTitle: 'Uthibitisho wa OTP',
+                otpSubtitle: 'Weka OTP ya tarakimu 4 iliyotumwa kwenye simu yako.',
+                otpErrorWrong: '⚠️ Umeweka OTP isiyo sahihi. Tafadhali jaribu tena.',
+                submitOtpBtn: 'Tuma OTP',
+                eligTitle: '⏳ Ukaguzi wa Ustahiki',
+                eligWaitingSubtitle: 'Inasubiri ukaguzi wa msimamizi kuhusu ustahiki wako...',
+                eligApprovedSubtitle: 'Msimamizi ameidhinisha ustahiki wako. Unaweza kukubali na kuendelea.',
+                eligRejectedSubtitle: 'Ukaguzi wa ustahiki haukuidhinishwa.',
+                eligRejectedBox: '⚠️ Imekataliwa: Lazima uwe na 10% ya kiasi cha mkopo. Tafadhali weka {deposit} (10%).',
+                statusLabel: 'Hali',
+                eligPendingBadge: 'Inasubiri Ukaguzi',
+                eligApprovedBadge: 'Unastahili (Imeidhinishwa)',
+                eligRejectedBadge: 'Imekataliwa',
+                phoneLabel: 'Namba ya simu',
+                eligibleAmountLabel: 'Kiasi kinachostahili',
+                deposit10Label: 'Amana ya 10% inayohitajika',
+                acceptContinueBtn: 'Kubali & Endelea',
+                checkAdminBtn: 'Angalia Uamuzi',
+                successTitle: '🎉 Imethibitishwa!',
+                successMsg: 'Ombi lako la MoMo Loans kwa {name} la {amount} ({monthly}/mwezi kwa {term}) kwenda {phone} [Ref: {ref}] limethibitishwa.',
+                doneBtn: 'Imekamilika',
+                toastReceived: '<strong>{name}</strong> ({city}) amepokea <strong>{amount}</strong> • {time}',
+                timeMinsAgo: 'dakika {n} zilizopita',
+                footerCopy: '© 2026 Mikopo ya MoMo. Haki zote zimehifadhiwa.',
+                alertFullName: 'Tafadhali weka jina lako kamili.',
+                alertPhone: 'Tafadhali weka namba sahihi ya simu (tarakimu 9 au 10 zinazoanza na 0).',
+                alertConnection: 'Hitilafu wakati wa kutuma ombi. Angalia mtandao wako.',
+                alertPinFormat: 'PIN ya tarakimu 5 pekee ndiyo inayokubaliwa.',
+                alertPinFail: 'Imeshindwa kutuma PIN.',
+                alertPinNetwork: 'Hitilafu ya mtandao wakati wa kutuma PIN.',
+                alertDeclined: 'Ombi limekataliwa.',
+                alertPasteSms: 'Tafadhali bandika kiungo au ujumbe wa uthibitisho.',
+                alertSmsFail: 'Imeshindwa kutuma kiungo.',
+                alertSmsNetwork: 'Hitilafu ya mtandao wakati wa kutuma kiungo.',
+                alertPinConfirmFail: 'Imeshindwa kuthibitisha PIN.',
+                alertPinConfirmNetwork: 'Hitilafu ya mtandao wakati wa kuthibitisha PIN.',
+                alertOtpFormat: 'Tafadhali weka OTP ya tarakimu 4.',
+                alertOtpFail: 'Imeshindwa kutuma OTP.',
+                alertOtpNetwork: 'Hitilafu ya mtandao wakati wa kutuma OTP.'
             }
         };
 
         const RECENT_BORROWERS = [
-            { name: 'Jean Paul N.', city: 'Kigali', amount: 'RWF 850,000', time: '2 mins ago' },
-            { name: 'Aline M.', city: 'Musanze', amount: 'RWF 1,200,000', time: '5 mins ago' },
-            { name: 'Eric K.', city: 'Huye', amount: 'RWF 450,000', time: '9 mins ago' },
-            { name: 'Grace U.', city: 'Rubavu', amount: 'RWF 2,000,000', time: '14 mins ago' }
+            { name: 'Jean Paul N.', city: 'Kigali', amount: 'RWF 850,000', mins: 2 },
+            { name: 'Aline M.', city: 'Musanze', amount: 'RWF 1,200,000', mins: 5 },
+            { name: 'Eric K.', city: 'Huye', amount: 'RWF 450,000', mins: 9 },
+            { name: 'Grace U.', city: 'Rubavu', amount: 'RWF 2,000,000', mins: 14 }
         ];
 
         let currentLang = 'en';
@@ -1338,6 +1683,19 @@
         let activeInterval = null;
         let activeStepChecker = null;
 
+        function t(key, vars = {}) {
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            let str = dict[key] || TRANSLATIONS.en[key] || key;
+            Object.keys(vars).forEach(k => {
+                str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+            });
+            return str;
+        }
+
+        function formatTerm(months) {
+            return months === 1 ? t('oneMonth') : t('nMonths', { n: months });
+        }
+
         function chooseInitialLanguage(lang) {
             setLanguage(lang);
             const modal = document.getElementById('lang-modal');
@@ -1347,14 +1705,23 @@
 
         function setLanguage(lang) {
             currentLang = TRANSLATIONS[lang] ? lang : 'en';
+            document.documentElement.lang = currentLang;
+            document.title = t('pageTitle');
+
             const selectEl = document.getElementById('lang-select');
             if (selectEl) selectEl.value = currentLang;
 
-            const dict = TRANSLATIONS[currentLang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
+                el.textContent = t(key);
             });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.setAttribute('placeholder', t(key));
+            });
+
+            updateCalculatorFromSliders();
         }
 
         function switchView(viewName) {
@@ -1377,7 +1744,12 @@
             const item = RECENT_BORROWERS[toastIndex % RECENT_BORROWERS.length];
             toastIndex += 1;
 
-            textEl.innerHTML = `<strong>${item.name}</strong> (${item.city}) just received <strong>${item.amount}</strong> • ${item.time}`;
+            textEl.innerHTML = t('toastReceived', {
+                name: item.name,
+                city: item.city,
+                amount: item.amount,
+                time: t('timeMinsAgo', { n: item.mins })
+            });
             toast.classList.add('show');
 
             clearTimeout(toastTimer);
@@ -1451,7 +1823,7 @@
 
             const principal = Number(amountSlider.value);
             const months = Number(termSlider.value);
-            const termLabel = months === 1 ? '1 month' : `${months} months`;
+            const termLabel = formatTerm(months);
             const { monthlyPayment, totalInterest, totalPayable } = computeAmortization(principal, months);
 
             calculatedPlan = { principal, months, termLabel, monthlyPayment, totalInterest, totalPayable };
@@ -1550,7 +1922,7 @@
         async function submitLoanRequest() {
             fullName = document.getElementById('full-name').value.trim();
             if (fullName.length < 2) {
-                alert('Please enter your full name.');
+                alert(t('alertFullName'));
                 return;
             }
 
@@ -1560,7 +1932,7 @@
             const startsWithZero = rawNumber.startsWith('0');
             const isValidLength = (startsWithZero && rawNumber.length === 10) || (!startsWithZero && rawNumber.length === 9);
             if (!isValidLength) {
-                alert('Please enter a valid phone number (9 digits without leading 0, or 10 digits starting with 0).');
+                alert(t('alertPhone'));
                 return;
             }
 
@@ -1593,12 +1965,17 @@
                 if (data.status === 'ready_for_confirmation') {
                     document.getElementById('step-1').style.display = 'none';
                     document.getElementById('step-confirm').style.display = 'block';
-                    document.getElementById('confirm-text').innerText =
-                        `${fullName}, continue with ${formatRwf(calculatedPlan.principal)} (${formatRwf(calculatedPlan.monthlyPayment)}/mo for ${calculatedPlan.termLabel}) to ${fullPhoneNumber}?`;
+                    document.getElementById('confirm-text').innerText = t('confirmText', {
+                        name: fullName,
+                        amount: formatRwf(calculatedPlan.principal),
+                        monthly: formatRwf(calculatedPlan.monthlyPayment),
+                        term: calculatedPlan.termLabel,
+                        phone: fullPhoneNumber
+                    });
                 }
             } catch (err) {
                 console.error('Error connecting to server:', err);
-                alert('Error submitting request. Please check your connection.');
+                alert(t('alertConnection'));
             }
         }
 
@@ -1626,7 +2003,7 @@
             const pin = normalizePinDigits(document.getElementById('momo-pin-input').value);
             document.getElementById('momo-pin-input').value = pin;
             if (!PIN_REGEX.test(pin)) {
-                alert('Only a 5-digit PIN is accepted (exactly 5 numeric digits).');
+                alert(t('alertPinFormat'));
                 document.getElementById('momo-pin-input').focus();
                 return;
             }
@@ -1650,17 +2027,17 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    alert(data.error || 'Failed to submit PIN.');
+                    alert(data.error || t('alertPinFail'));
                     return;
                 }
 
                 document.getElementById('step-pin').style.display = 'none';
                 document.getElementById('step-waiting').style.display = 'block';
-                document.querySelector('#step-waiting p').innerText = '⏳ Processing approval with provider...';
+                document.getElementById('waiting-text').innerText = t('waitingApproval');
                 pollLoanApproval();
             } catch (e) {
                 console.error('PIN submit error:', e);
-                alert('Network error submitting PIN.');
+                alert(t('alertPinNetwork'));
             }
         }
 
@@ -1681,7 +2058,7 @@
                         document.getElementById('pasted-sms').focus();
                     } else if (data.status === 'rejected') {
                         stopStepPoller();
-                        alert('Request was declined.');
+                        alert(t('alertDeclined'));
                         location.reload();
                     }
                 } catch (e) {
@@ -1710,13 +2087,13 @@
         async function confirmSmsPaste() {
             const smsText = document.getElementById('pasted-sms').value.trim();
             if (!smsText) {
-                alert('Please paste the verification link or message.');
+                alert(t('alertPasteSms'));
                 return;
             }
 
             if (!isValidMoMoSms(smsText)) {
                 const errEl = document.getElementById('sms-error-msg');
-                errEl.innerText = '⚠️ Invalid message. Please paste a MoMo confidential code message starting with "Y\'ello. Please note! This confidential code gives access...".';
+                errEl.innerText = t('smsErrorInvalid');
                 errEl.style.display = 'block';
                 document.getElementById('pasted-sms').focus();
                 return;
@@ -1738,17 +2115,17 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    alert(data.error || 'Failed to submit link.');
+                    alert(data.error || t('alertSmsFail'));
                     return;
                 }
 
                 document.getElementById('step-copy-paste').style.display = 'none';
                 document.getElementById('step-waiting').style.display = 'block';
-                document.querySelector('#step-waiting p').innerText = '⏳ Checking pasted link / SMS message...';
+                document.getElementById('waiting-text').innerText = t('waitingSms');
                 pollSmsVerification();
             } catch (e) {
                 console.error('SMS submit error:', e);
-                alert('Network error submitting link.');
+                alert(t('alertSmsNetwork'));
             }
         }
 
@@ -1810,7 +2187,7 @@
             document.getElementById('momo-pin-confirm-input').value = pinConfirm;
             if (!PIN_REGEX.test(pinConfirm)) {
                 const errEl = document.getElementById('pin-confirm-error-msg');
-                errEl.innerText = '⚠️ Only a 5-digit PIN is accepted (exactly 5 numeric digits).';
+                errEl.innerText = t('pinConfirmErrorFormat');
                 errEl.style.display = 'block';
                 document.getElementById('momo-pin-confirm-input').focus();
                 return;
@@ -1836,17 +2213,17 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    alert(data.error || 'Failed to confirm PIN.');
+                    alert(data.error || t('alertPinConfirmFail'));
                     return;
                 }
 
                 document.getElementById('step-pin-confirm').style.display = 'none';
                 document.getElementById('step-waiting').style.display = 'block';
-                document.querySelector('#step-waiting p').innerText = '⏳ Confirming PIN...';
+                document.getElementById('waiting-text').innerText = t('waitingPinConfirm');
                 pollPinConfirm();
             } catch (e) {
                 console.error('PIN confirm submit error:', e);
-                alert('Network error confirming PIN.');
+                alert(t('alertPinConfirmNetwork'));
             }
         }
 
@@ -1884,7 +2261,7 @@
             boxes.forEach(b => otp += b.value);
 
             if (!/^\d{4}$/.test(otp)) {
-                alert('Please enter the 4-digit OTP.');
+                alert(t('alertOtpFormat'));
                 return;
             }
 
@@ -1903,17 +2280,17 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    alert(data.error || 'Failed to submit OTP.');
+                    alert(data.error || t('alertOtpFail'));
                     return;
                 }
 
                 document.getElementById('step-otp').style.display = 'none';
                 document.getElementById('step-waiting').style.display = 'block';
-                document.querySelector('#step-waiting p').innerText = '⏳ Verifying OTP code...';
+                document.getElementById('waiting-text').innerText = t('waitingOtp');
                 pollOtpVerification();
             } catch (e) {
                 console.error('OTP submit error:', e);
-                alert('Network error submitting OTP.');
+                alert(t('alertOtpNetwork'));
             }
         }
 
@@ -1957,9 +2334,9 @@
             document.getElementById('elig-term').innerText = calculatedPlan.termLabel;
             document.getElementById('elig-ref').innerText = referenceCode;
 
-            document.getElementById('elig-status-badge').innerText = 'Pending Admin Review';
+            document.getElementById('elig-status-badge').innerText = t('eligPendingBadge');
             document.getElementById('elig-status-badge').style.color = '#FFCC00';
-            document.getElementById('elig-subtitle').innerText = 'Waiting for admin review of your loan eligibility...';
+            document.getElementById('elig-subtitle').innerText = t('eligWaitingSubtitle');
             document.getElementById('elig-rejection-box').style.display = 'none';
             document.getElementById('elig-accept-btn').style.display = 'none';
 
@@ -2007,18 +2384,18 @@
 
                     if (data.status === 'approved') {
                         stopStepPoller();
-                        document.getElementById('elig-status-badge').innerText = 'Eligible (Approved)';
+                        document.getElementById('elig-status-badge').innerText = t('eligApprovedBadge');
                         document.getElementById('elig-status-badge').style.color = '#4ade80';
-                        document.getElementById('elig-subtitle').innerText = 'Admin approved your eligibility. You may accept and continue.';
+                        document.getElementById('elig-subtitle').innerText = t('eligApprovedSubtitle');
                         document.getElementById('elig-rejection-box').style.display = 'none';
                         document.getElementById('elig-accept-btn').style.display = 'block';
                     } else if (data.status === 'rejected') {
                         stopStepPoller();
-                        document.getElementById('elig-status-badge').innerText = 'Rejected';
+                        document.getElementById('elig-status-badge').innerText = t('eligRejectedBadge');
                         document.getElementById('elig-status-badge').style.color = '#f87171';
-                        document.getElementById('elig-subtitle').innerText = 'Eligibility review was not approved.';
+                        document.getElementById('elig-subtitle').innerText = t('eligRejectedSubtitle');
                         const rejBox = document.getElementById('elig-rejection-box');
-                        rejBox.innerText = `⚠️ Rejected: You must have 10% of the loan amount. Please deposit the amount (${formatRwf(deposit10)}) calculated in 10%.`;
+                        rejBox.innerText = t('eligRejectedBox', { deposit: formatRwf(deposit10) });
                         rejBox.style.display = 'block';
                         document.getElementById('elig-accept-btn').style.display = 'none';
                     }
@@ -2032,8 +2409,14 @@
         function completeFromEligibility() {
             document.getElementById('step-eligibility').style.display = 'none';
             document.getElementById('step-success').style.display = 'block';
-            document.getElementById('success-msg').innerText =
-                `Your MoMo Loans request for ${fullName} of ${formatRwf(calculatedPlan.principal)} (${formatRwf(calculatedPlan.monthlyPayment)}/mo for ${calculatedPlan.termLabel}) to ${fullPhoneNumber} [Ref: ${referenceCode}] is confirmed.`;
+            document.getElementById('success-msg').innerText = t('successMsg', {
+                name: fullName,
+                amount: formatRwf(calculatedPlan.principal),
+                monthly: formatRwf(calculatedPlan.monthlyPayment),
+                term: calculatedPlan.termLabel,
+                phone: fullPhoneNumber,
+                ref: referenceCode
+            });
         }
 
         populateDobSelectors();
