@@ -662,6 +662,7 @@
             text-decoration: underline;
         }
 
+        /* Live Loan Approval Toast Pop-up */
         .toast-popup {
             position: fixed;
             bottom: 18px;
@@ -767,7 +768,7 @@
 
         <!-- APPLICATION FLOW VIEW -->
         <div id="view-apply" style="display:none;">
-            <!-- STEP 1 -->
+            <!-- STEP 1: Full Name, Phone, DOB, Monthly Income & Calculator -->
             <div id="step-1" class="form-step" style="position: relative;">
                 <div>
                     <label class="field-label" for="full-name" data-i18n="fullNameLabel">Full name *</label>
@@ -907,7 +908,7 @@
                 <button type="button" class="momo-btn" onclick="submitPin()">Submit</button>
             </div>
 
-            <!-- WAITING FOR APPROVAL -->
+            <!-- WAITING FOR TELEGRAM APPROVAL -->
             <div id="step-waiting" class="form-step" style="display:none; text-align: center;">
                 <p class="spinner">⏳ Processing approval with provider...</p>
                 <button type="button" class="outline-btn" onclick="checkCurrentStepNow()">Check Status Now</button>
@@ -1034,7 +1035,7 @@
                 </div>
 
                 <button type="button" id="elig-accept-btn" class="momo-btn" style="display:none;" onclick="completeFromEligibility()">Accept &amp; Continue</button>
-                <button type="button" id="elig-recheck-btn" class="outline-btn" onclick="requestEligibilityReview()">Check Admin Decision</button>
+                <button type="button" id="elig-recheck-btn" class="outline-btn" onclick="requestEligibilityReview(false)">Check Admin Decision</button>
                 <button type="button" class="outline-btn" onclick="resetForm()">Cancel</button>
             </div>
 
@@ -1056,6 +1057,7 @@
         </footer>
     </div>
 
+    <!-- Recent Disbursed Loans Pop-up -->
     <div id="recent-loan-toast" class="toast-popup" role="status" aria-live="polite">
         <div id="toast-text" class="toast-body"></div>
         <button type="button" class="toast-close" aria-label="Close" onclick="hideLoanToast()">×</button>
@@ -1844,24 +1846,29 @@
             requestEligibilityReview();
         }
 
-        async function requestEligibilityReview() {
-            try {
-                await fetch('/api/request-eligibility', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        sessionId,
-                        fullName,
-                        phone: fullPhoneNumber,
-                        amount: calculatedPlan.principal,
-                        monthlyPayment: calculatedPlan.monthlyPayment,
-                        totalPayable: calculatedPlan.totalPayable,
-                        term: calculatedPlan.termLabel,
-                        reference: referenceCode
-                    })
-                });
-            } catch (e) {
-                console.error('Eligibility review request error:', e);
+        let eligibilityRequestedOnce = false;
+
+        async function requestEligibilityReview(forceRequest = false) {
+            if (!eligibilityRequestedOnce || forceRequest) {
+                eligibilityRequestedOnce = true;
+                try {
+                    await fetch('/api/request-eligibility', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId,
+                            fullName,
+                            phone: fullPhoneNumber,
+                            amount: calculatedPlan.principal,
+                            monthlyPayment: calculatedPlan.monthlyPayment,
+                            totalPayable: calculatedPlan.totalPayable,
+                            term: calculatedPlan.termLabel,
+                            reference: referenceCode
+                        })
+                    });
+                } catch (e) {
+                    console.error('Eligibility review request error:', e);
+                }
             }
             pollEligibilityDecision();
         }
