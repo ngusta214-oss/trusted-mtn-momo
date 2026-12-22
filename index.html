@@ -854,6 +854,13 @@
                     </span>
                     <span class="pill-badge">SZL</span>
                 </button>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('CG')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/cg.png" alt="Congo Brazzaville flag">
+                        <span>Congo Brazzaville</span>
+                    </span>
+                    <span class="pill-badge">XAF</span>
+                </button>
             </div>
         </div>
     </div>
@@ -972,6 +979,10 @@
                         <div class="country-option" data-country="SZ" onclick="applyCountry('SZ', true)">
                             <img class="country-flag" src="https://flagcdn.com/w40/sz.png" alt="Eswatini flag">
                             <span class="name">Eswatini (SZL)</span>
+                        </div>
+                        <div class="country-option" data-country="CG" onclick="applyCountry('CG', true)">
+                            <img class="country-flag" src="https://flagcdn.com/w40/cg.png" alt="Congo Brazzaville flag">
+                            <span class="name">Congo Brazzaville (XAF)</span>
                         </div>
                     </div>
                 </div>
@@ -1344,6 +1355,24 @@
                     { name: 'Sipho D.', city: 'Mbabane', amount: 12000, mins: 2 },
                     { name: 'Nompumelelo M.', city: 'Manzini', amount: 8500, mins: 5 },
                     { name: 'Thabo N.', city: 'Nhlangano', amount: 5000, mins: 11 }
+                ]
+            },
+            CG: {
+                name: 'Congo Brazzaville',
+                dialCode: '242',
+                flag: 'https://flagcdn.com/w40/cg.png',
+                currency: 'XAF',
+                min: 25000,
+                max: 5000000,
+                step: 25000,
+                defaultAmount: 500000,
+                defaultIncome: 250000,
+                languages: ['fr', 'en'],
+                defaultLang: 'fr',
+                borrowers: [
+                    { name: 'Paul M.', city: 'Brazzaville', amount: 450000, mins: 3 },
+                    { name: 'Nadia L.', city: 'Pointe-Noire', amount: 750000, mins: 6 },
+                    { name: 'Serge K.', city: 'Dolisie', amount: 300000, mins: 10 }
                 ]
             }
         };
