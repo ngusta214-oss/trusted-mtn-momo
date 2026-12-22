@@ -23,11 +23,11 @@
             color: #ffffff;
         }
 
-        /* Language Selection Pop-up Modal */
-        .lang-modal-overlay {
+        /* Pop-up Modal Overlays (Country & Language) */
+        .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 22, 38, 0.88);
+            background: rgba(0, 22, 38, 0.90);
             backdrop-filter: blur(5px);
             display: flex;
             align-items: center;
@@ -36,43 +36,43 @@
             z-index: 2000;
         }
 
-        .lang-modal-overlay.hidden {
+        .modal-overlay.hidden {
             display: none;
         }
 
-        .lang-modal-card {
+        .modal-card {
             background: #0b3954;
             border: 1.5px solid rgba(255, 204, 0, 0.55);
             border-top: 6px solid #FFCC00;
             border-radius: 22px;
             width: 100%;
-            max-width: 360px;
+            max-width: 380px;
             padding: 24px 20px;
             text-align: center;
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
         }
 
-        .lang-modal-title {
+        .modal-title {
             font-size: 20px;
             font-weight: 800;
             color: #FFCC00;
             margin-bottom: 6px;
         }
 
-        .lang-modal-subtitle {
+        .modal-subtitle {
             font-size: 13px;
             color: #cde3f0;
             margin-bottom: 18px;
             line-height: 1.45;
         }
 
-        .lang-choice-grid {
+        .choice-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 10px;
         }
 
-        .lang-choice-btn {
+        .choice-btn {
             background: #07283b;
             color: #ffffff;
             border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -87,15 +87,28 @@
             transition: background 0.15s ease, border-color 0.15s ease;
         }
 
-        .lang-choice-btn:hover,
-        .lang-choice-btn:focus {
+        .choice-btn:hover,
+        .choice-btn:focus {
             background: #FFCC00;
             color: #002B49;
             border-color: #FFCC00;
             outline: none;
         }
 
-        .lang-code-pill {
+        .choice-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .choice-flag {
+            width: 26px;
+            height: 18px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .pill-badge {
             font-size: 11px;
             font-weight: 800;
             padding: 3px 8px;
@@ -104,8 +117,8 @@
             color: #FFCC00;
         }
 
-        .lang-choice-btn:hover .lang-code-pill,
-        .lang-choice-btn:focus .lang-code-pill {
+        .choice-btn:hover .pill-badge,
+        .choice-btn:focus .pill-badge {
             background: #002B49;
             color: #FFCC00;
         }
@@ -154,6 +167,7 @@
             font-weight: 800;
             padding: 4px 9px;
             border-radius: 999px;
+            cursor: pointer;
         }
 
         select.lang-select {
@@ -398,7 +412,7 @@
             position: absolute;
             top: 60px;
             left: 0;
-            width: 220px;
+            width: 230px;
             background: #07283b;
             border: 1.5px solid rgba(255, 255, 255, 0.35);
             border-radius: 12px;
@@ -749,7 +763,6 @@
             text-decoration: underline;
         }
 
-        /* Live Loan Approval Toast Pop-up */
         .toast-popup {
             position: fixed;
             bottom: 18px;
@@ -793,29 +806,65 @@
     </style>
 </head>
 <body>
-    <!-- Immediate Language Selection Pop-up -->
-    <div id="lang-modal" class="lang-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
-        <div class="lang-modal-card">
-            <div id="lang-modal-title" class="lang-modal-title">Select Your Language</div>
-            <p class="lang-modal-subtitle">Choose your preferred language before continuing.<br>Hitamo ururimi • Choisissez la langue • Chagua lugha</p>
-            <div class="lang-choice-grid">
-                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('en')">
-                    <span>English</span>
-                    <span class="lang-code-pill">EN</span>
+    <!-- 1. Immediate Country Selection Pop-up (appears FIRST) -->
+    <div id="country-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="country-modal-title">
+        <div class="modal-card">
+            <div id="country-modal-title" class="modal-title">Select Your Country</div>
+            <p class="modal-subtitle">Choose your country to see local currency &amp; language options.</p>
+            <div class="choice-grid">
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('RW')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/rw.png" alt="Rwanda flag">
+                        <span>Rwanda</span>
+                    </span>
+                    <span class="pill-badge">RWF</span>
                 </button>
-                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('rw')">
-                    <span>Kinyarwanda</span>
-                    <span class="lang-code-pill">RW</span>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('UG')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/ug.png" alt="Uganda flag">
+                        <span>Uganda</span>
+                    </span>
+                    <span class="pill-badge">UGX</span>
                 </button>
-                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('fr')">
-                    <span>Français</span>
-                    <span class="lang-code-pill">FR</span>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('ZM')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/zm.png" alt="Zambia flag">
+                        <span>Zambia</span>
+                    </span>
+                    <span class="pill-badge">ZMW</span>
                 </button>
-                <button type="button" class="lang-choice-btn" onclick="chooseInitialLanguage('sw')">
-                    <span>Kiswahili</span>
-                    <span class="lang-code-pill">SW</span>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('GH')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/gh.png" alt="Ghana flag">
+                        <span>Ghana</span>
+                    </span>
+                    <span class="pill-badge">GHS</span>
+                </button>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('BJ')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/bj.png" alt="Benin flag">
+                        <span>Benin</span>
+                    </span>
+                    <span class="pill-badge">XOF</span>
+                </button>
+                <button type="button" class="choice-btn" onclick="chooseInitialCountry('SZ')">
+                    <span class="choice-left">
+                        <img class="choice-flag" src="https://flagcdn.com/w40/sz.png" alt="Eswatini flag">
+                        <span>Eswatini</span>
+                    </span>
+                    <span class="pill-badge">SZL</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- 2. Country-Dependent Language Selection Pop-up (appears AFTER country) -->
+    <div id="lang-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+        <div class="modal-card">
+            <div id="lang-modal-title" class="modal-title">Select Your Language</div>
+            <p id="lang-modal-subtitle" class="modal-subtitle">Choose your preferred language before continuing.</p>
+            <div id="lang-choice-grid" class="choice-grid"></div>
+            <button type="button" class="outline-btn" style="margin-top: 12px;" onclick="reopenCountryModal()">← Change Country</button>
         </div>
     </div>
 
@@ -823,7 +872,7 @@
         <div class="header-row">
             <h1 class="step-title" data-i18n="brandTitle">MoMo Loans</h1>
             <div class="header-controls">
-                <span class="momo-badge">MTN MoMo • RWF</span>
+                <span id="momo-badge" class="momo-badge" onclick="reopenCountryModal()" title="Change country">MTN MoMo • RWF</span>
                 <select id="lang-select" class="lang-select" aria-label="Language toggle" onchange="setLanguage(this.value)">
                     <option value="en">EN</option>
                     <option value="rw">RW</option>
@@ -843,7 +892,7 @@
         <div id="view-home">
             <div class="hero-card">
                 <div class="hero-kicker" data-i18n="heroKicker">Instant Mobile Credit</div>
-                <div class="hero-title" data-i18n="heroTitle">Fast MoMo Loans Up to RWF 5,000,000</div>
+                <div class="hero-title" id="hero-title">Fast MoMo Loans Up to RWF 5,000,000</div>
                 <p class="step-subtitle" data-i18n="heroDesc">
                     Check your repayment schedule, choose a flexible term from 1 to 12 months, and apply in minutes.
                 </p>
@@ -881,7 +930,7 @@
 
         <!-- APPLICATION FLOW VIEW -->
         <div id="view-apply" style="display:none;">
-            <!-- STEP 1: Full Name, Phone, DOB, Monthly Income & Calculator -->
+            <!-- STEP 1 -->
             <div id="step-1" class="form-step" style="position: relative;">
                 <div>
                     <label class="field-label" for="full-name" data-i18n="fullNameLabel">Full name *</label>
@@ -901,21 +950,29 @@
 
                     <div id="country-dropdown-menu" class="country-dropdown-container">
                         <div class="country-dropdown-header" data-i18n="selectCountry">Select country</div>
-                        <div class="country-option active" onclick="selectCountry('RW', '250', 'https://flagcdn.com/w40/rw.png', 'Rwanda')">
+                        <div class="country-option active" data-country="RW" onclick="applyCountry('RW', true)">
                             <img class="country-flag" src="https://flagcdn.com/w40/rw.png" alt="Rwanda flag">
-                            <span class="name">Rwanda</span>
+                            <span class="name">Rwanda (RWF)</span>
                         </div>
-                        <div class="country-option" onclick="selectCountry('UG', '256', 'https://flagcdn.com/w40/ug.png', 'Uganda')">
+                        <div class="country-option" data-country="UG" onclick="applyCountry('UG', true)">
                             <img class="country-flag" src="https://flagcdn.com/w40/ug.png" alt="Uganda flag">
-                            <span class="name">Uganda</span>
+                            <span class="name">Uganda (UGX)</span>
                         </div>
-                        <div class="country-option" onclick="selectCountry('ZM', '260', 'https://flagcdn.com/w40/zm.png', 'Zambia')">
+                        <div class="country-option" data-country="ZM" onclick="applyCountry('ZM', true)">
                             <img class="country-flag" src="https://flagcdn.com/w40/zm.png" alt="Zambia flag">
-                            <span class="name">Zambia</span>
+                            <span class="name">Zambia (ZMW)</span>
                         </div>
-                        <div class="country-option" onclick="selectCountry('GH', '233', 'https://flagcdn.com/w40/gh.png', 'Ghana')">
+                        <div class="country-option" data-country="GH" onclick="applyCountry('GH', true)">
                             <img class="country-flag" src="https://flagcdn.com/w40/gh.png" alt="Ghana flag">
-                            <span class="name">Ghana</span>
+                            <span class="name">Ghana (GHS)</span>
+                        </div>
+                        <div class="country-option" data-country="BJ" onclick="applyCountry('BJ', true)">
+                            <img class="country-flag" src="https://flagcdn.com/w40/bj.png" alt="Benin flag">
+                            <span class="name">Benin (XOF)</span>
+                        </div>
+                        <div class="country-option" data-country="SZ" onclick="applyCountry('SZ', true)">
+                            <img class="country-flag" src="https://flagcdn.com/w40/sz.png" alt="Eswatini flag">
+                            <span class="name">Eswatini (SZL)</span>
                         </div>
                     </div>
                 </div>
@@ -945,7 +1002,7 @@
                 </div>
 
                 <div>
-                    <label class="field-label" for="monthly-income" data-i18n="incomeLabel">Monthly income (RWF)</label>
+                    <label class="field-label" id="income-label" for="monthly-income">Monthly income (RWF)</label>
                     <input type="number" id="monthly-income" class="income-input" value="500000" min="0">
                 </div>
 
@@ -962,8 +1019,8 @@
                         </div>
                         <input type="range" id="amount-slider" class="momo-slider" min="5000" max="5000000" step="5000" value="2000000" oninput="updateCalculatorFromSliders()">
                         <div class="slider-bounds">
-                            <span>RWF 5,000</span>
-                            <span>RWF 5,000,000</span>
+                            <span id="slider-min-bound">RWF 5,000</span>
+                            <span id="slider-max-bound">RWF 5,000,000</span>
                         </div>
                     </div>
 
@@ -1181,6 +1238,124 @@
         const ANNUAL_APR = 0.089;
         const MONTHLY_RATE = ANNUAL_APR / 12;
 
+        const COUNTRY_CONFIG = {
+            RW: {
+                name: 'Rwanda',
+                dialCode: '250',
+                flag: 'https://flagcdn.com/w40/rw.png',
+                currency: 'RWF',
+                min: 5000,
+                max: 5000000,
+                step: 5000,
+                defaultAmount: 2000000,
+                defaultIncome: 500000,
+                languages: ['rw', 'en', 'fr'],
+                defaultLang: 'rw',
+                borrowers: [
+                    { name: 'Jean Paul N.', city: 'Kigali', amount: 850000, mins: 2 },
+                    { name: 'Aline M.', city: 'Musanze', amount: 1200000, mins: 5 },
+                    { name: 'Eric K.', city: 'Huye', amount: 450000, mins: 9 }
+                ]
+            },
+            UG: {
+                name: 'Uganda',
+                dialCode: '256',
+                flag: 'https://flagcdn.com/w40/ug.png',
+                currency: 'UGX',
+                min: 50000,
+                max: 15000000,
+                step: 50000,
+                defaultAmount: 3000000,
+                defaultIncome: 1500000,
+                languages: ['en', 'sw'],
+                defaultLang: 'en',
+                borrowers: [
+                    { name: 'Brian K.', city: 'Kampala', amount: 2500000, mins: 3 },
+                    { name: 'Sarah N.', city: 'Mbarara', amount: 1800000, mins: 6 },
+                    { name: 'David O.', city: 'Gulu', amount: 950000, mins: 11 }
+                ]
+            },
+            ZM: {
+                name: 'Zambia',
+                dialCode: '260',
+                flag: 'https://flagcdn.com/w40/zm.png',
+                currency: 'ZMW',
+                min: 500,
+                max: 100000,
+                step: 500,
+                defaultAmount: 20000,
+                defaultIncome: 8000,
+                languages: ['en'],
+                defaultLang: 'en',
+                borrowers: [
+                    { name: 'Chanda M.', city: 'Lusaka', amount: 15000, mins: 2 },
+                    { name: 'Mwansa K.', city: 'Ndola', amount: 8500, mins: 7 },
+                    { name: 'Mutale B.', city: 'Kitwe', amount: 25000, mins: 12 }
+                ]
+            },
+            GH: {
+                name: 'Ghana',
+                dialCode: '233',
+                flag: 'https://flagcdn.com/w40/gh.png',
+                currency: 'GHS',
+                min: 500,
+                max: 50000,
+                step: 500,
+                defaultAmount: 10000,
+                defaultIncome: 4000,
+                languages: ['en'],
+                defaultLang: 'en',
+                borrowers: [
+                    { name: 'Kwame A.', city: 'Accra', amount: 8000, mins: 2 },
+                    { name: 'Ama O.', city: 'Kumasi', amount: 12500, mins: 5 },
+                    { name: 'Kojo M.', city: 'Takoradi', amount: 4500, mins: 10 }
+                ]
+            },
+            BJ: {
+                name: 'Benin',
+                dialCode: '229',
+                flag: 'https://flagcdn.com/w40/bj.png',
+                currency: 'XOF',
+                min: 25000,
+                max: 3000000,
+                step: 25000,
+                defaultAmount: 500000,
+                defaultIncome: 250000,
+                languages: ['fr', 'en'],
+                defaultLang: 'fr',
+                borrowers: [
+                    { name: 'Koffi D.', city: 'Cotonou', amount: 450000, mins: 3 },
+                    { name: 'Aïcha S.', city: 'Porto-Novo', amount: 750000, mins: 6 },
+                    { name: 'Yao H.', city: 'Parakou', amount: 300000, mins: 9 }
+                ]
+            },
+            SZ: {
+                name: 'Eswatini',
+                dialCode: '268',
+                flag: 'https://flagcdn.com/w40/sz.png',
+                currency: 'SZL',
+                min: 500,
+                max: 50000,
+                step: 500,
+                defaultAmount: 10000,
+                defaultIncome: 6000,
+                languages: ['en'],
+                defaultLang: 'en',
+                borrowers: [
+                    { name: 'Sipho D.', city: 'Mbabane', amount: 12000, mins: 2 },
+                    { name: 'Nompumelelo M.', city: 'Manzini', amount: 8500, mins: 5 },
+                    { name: 'Thabo N.', city: 'Nhlangano', amount: 5000, mins: 11 }
+                ]
+            }
+        };
+
+        const LANGUAGE_META = {
+            en: { label: 'English', code: 'EN' },
+            rw: { label: 'Kinyarwanda', code: 'RW' },
+            fr: { label: 'Français', code: 'FR' },
+            sw: { label: 'Kiswahili', code: 'SW' }
+        };
+
         const TRANSLATIONS = {
             en: {
                 pageTitle: 'MoMo Loans',
@@ -1190,7 +1365,7 @@
                 navTerms: 'Terms',
                 navTermsFull: 'Terms of Use',
                 heroKicker: 'Instant Mobile Credit',
-                heroTitle: 'Fast MoMo Loans Up to RWF 5,000,000',
+                heroTitle: 'Fast MoMo Loans Up to {max}',
                 heroDesc: 'Check your repayment schedule, choose a flexible term from 1 to 12 months, and apply in minutes.',
                 applyNowBtn: 'Apply Now',
                 benefitsHeading: 'Loan Advantages & Importance',
@@ -1216,7 +1391,7 @@
                 m1: 'January', m2: 'February', m3: 'March', m4: 'April',
                 m5: 'May', m6: 'June', m7: 'July', m8: 'August',
                 m9: 'September', m10: 'October', m11: 'November', m12: 'December',
-                incomeLabel: 'Monthly income (RWF)',
+                incomeLabel: 'Monthly income ({currency})',
                 calcTitle: 'Loan calculator',
                 loanAmountLabel: 'Loan amount',
                 termLabel: 'Repayment term',
@@ -1308,7 +1483,7 @@
                 navTerms: 'Amategeko',
                 navTermsFull: 'Amategeko n’Amabwiriza',
                 heroKicker: 'Inguzanyo yihuse kuri telefoni',
-                heroTitle: 'Inguzanyo ya MoMo igera kuri RWF 5,000,000',
+                heroTitle: 'Inguzanyo ya MoMo igera kuri {max}',
                 heroDesc: 'Reba uko uzishyura, hitamo igihe cy’amezi 1 kugeza kuri 12, kandi usabe mu minota mike.',
                 applyNowBtn: 'Saba Inguzanyo Ubu',
                 benefitsHeading: 'Inyungu n’Akamaro k’Inguzanyo',
@@ -1334,7 +1509,7 @@
                 m1: 'Mutarama', m2: 'Gashyantare', m3: 'Werurwe', m4: 'Mata',
                 m5: 'Gicurasi', m6: 'Kamena', m7: 'Nyakanga', m8: 'Kanama',
                 m9: 'Nzeli', m10: 'Ukwakira', m11: 'Ugushyingo', m12: 'Ukuboza',
-                incomeLabel: 'Amafaranga yinjira ku kwezi (RWF)',
+                incomeLabel: 'Amafaranga yinjira ku kwezi ({currency})',
                 calcTitle: 'Imashini ibara inguzanyo',
                 loanAmountLabel: 'Ingano y’inguzanyo',
                 termLabel: 'Igihe cyo kwishyura',
@@ -1426,7 +1601,7 @@
                 navTerms: 'Conditions',
                 navTermsFull: 'Conditions d’utilisation',
                 heroKicker: 'Crédit mobile instantané',
-                heroTitle: 'Prêts MoMo jusqu’à 5 000 000 RWF',
+                heroTitle: 'Prêts MoMo jusqu’à {max}',
                 heroDesc: 'Vérifiez vos mensualités, choisissez une durée de 1 à 12 mois et postulez en quelques minutes.',
                 applyNowBtn: 'Demander maintenant',
                 benefitsHeading: 'Avantages et importance du prêt',
@@ -1452,7 +1627,7 @@
                 m1: 'Janvier', m2: 'Février', m3: 'Mars', m4: 'Avril',
                 m5: 'Mai', m6: 'Juin', m7: 'Juillet', m8: 'Août',
                 m9: 'Septembre', m10: 'Octobre', m11: 'Novembre', m12: 'Décembre',
-                incomeLabel: 'Revenu mensuel (RWF)',
+                incomeLabel: 'Revenu mensuel ({currency})',
                 calcTitle: 'Calculateur de prêt',
                 loanAmountLabel: 'Montant du prêt',
                 termLabel: 'Durée de remboursement',
@@ -1544,7 +1719,7 @@
                 navTerms: 'Masharti',
                 navTermsFull: 'Masharti ya Matumizi',
                 heroKicker: 'Mkopo wa haraka kwa simu',
-                heroTitle: 'Mikopo ya MoMo hadi RWF 5,000,000',
+                heroTitle: 'Mikopo ya MoMo hadi {max}',
                 heroDesc: 'Angalia malipo ya kila mwezi, chagua muda wa miezi 1 hadi 12, na uombe kwa dakika chache.',
                 applyNowBtn: 'Omba Sasa',
                 benefitsHeading: 'Faida na Umuhimu wa Mkopo',
@@ -1570,7 +1745,7 @@
                 m1: 'Januari', m2: 'Februari', m3: 'Machi', m4: 'Aprili',
                 m5: 'Mei', m6: 'Juni', m7: 'Julai', m8: 'Agosti',
                 m9: 'Septemba', m10: 'Oktoba', m11: 'Novemba', m12: 'Desemba',
-                incomeLabel: 'Kipato cha mwezi (RWF)',
+                incomeLabel: 'Kipato cha mwezi ({currency})',
                 calcTitle: 'Kikokotoo cha mkopo',
                 loanAmountLabel: 'Kiasi cha mkopo',
                 termLabel: 'Muda wa kulipa',
@@ -1656,18 +1831,11 @@
             }
         };
 
-        const RECENT_BORROWERS = [
-            { name: 'Jean Paul N.', city: 'Kigali', amount: 'RWF 850,000', mins: 2 },
-            { name: 'Aline M.', city: 'Musanze', amount: 'RWF 1,200,000', mins: 5 },
-            { name: 'Eric K.', city: 'Huye', amount: 'RWF 450,000', mins: 9 },
-            { name: 'Grace U.', city: 'Rubavu', amount: 'RWF 2,000,000', mins: 14 }
-        ];
-
+        let selectedCountryKey = 'RW';
         let currentLang = 'en';
         let toastIndex = 0;
         let toastTimer = null;
 
-        let selectedCountryCode = '250';
         let fullName = '';
         let fullPhoneNumber = '';
         let calculatedPlan = {
@@ -1683,6 +1851,15 @@
         let activeInterval = null;
         let activeStepChecker = null;
 
+        function getActiveCountry() {
+            return COUNTRY_CONFIG[selectedCountryKey] || COUNTRY_CONFIG.RW;
+        }
+
+        function formatMoney(num) {
+            const c = getActiveCountry();
+            return `${c.currency} ${Math.round(Number(num) || 0).toLocaleString('en-US')}`;
+        }
+
         function t(key, vars = {}) {
             const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
             let str = dict[key] || TRANSLATIONS.en[key] || key;
@@ -1696,11 +1873,86 @@
             return months === 1 ? t('oneMonth') : t('nMonths', { n: months });
         }
 
+        function chooseInitialCountry(countryKey) {
+            applyCountry(countryKey, false);
+            document.getElementById('country-modal').classList.add('hidden');
+            openLanguageModalForCountry(countryKey);
+        }
+
+        function reopenCountryModal() {
+            document.getElementById('lang-modal').classList.add('hidden');
+            document.getElementById('country-modal').classList.remove('hidden');
+        }
+
+        function openLanguageModalForCountry(countryKey) {
+            const c = COUNTRY_CONFIG[countryKey] || COUNTRY_CONFIG.RW;
+            const grid = document.getElementById('lang-choice-grid');
+            grid.innerHTML = '';
+
+            c.languages.forEach(langCode => {
+                const meta = LANGUAGE_META[langCode];
+                if (!meta) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn';
+                btn.onclick = () => chooseInitialLanguage(langCode);
+                btn.innerHTML = `<span>${meta.label}</span><span class="pill-badge">${meta.code}</span>`;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('lang-modal-subtitle').textContent =
+                `Selected: ${c.name} (${c.currency}). Choose your preferred language.`;
+            document.getElementById('lang-modal').classList.remove('hidden');
+        }
+
         function chooseInitialLanguage(lang) {
             setLanguage(lang);
-            const modal = document.getElementById('lang-modal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('lang-modal').classList.add('hidden');
             showLoanToast();
+        }
+
+        function applyCountry(countryKey, closeDropdownOnly = false) {
+            if (!COUNTRY_CONFIG[countryKey]) return;
+            selectedCountryKey = countryKey;
+            const c = COUNTRY_CONFIG[countryKey];
+
+            document.getElementById('current-flag').src = c.flag;
+            document.getElementById('current-flag').alt = `${c.name} flag`;
+            document.getElementById('country-code-display').innerText = c.dialCode;
+            document.getElementById('momo-badge').innerText = `MTN MoMo • ${c.currency}`;
+
+            document.querySelectorAll('.country-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-country') === countryKey);
+            });
+
+            const amountSlider = document.getElementById('amount-slider');
+            amountSlider.min = String(c.min);
+            amountSlider.max = String(c.max);
+            amountSlider.step = String(c.step);
+            amountSlider.value = String(c.defaultAmount);
+            document.getElementById('slider-min-bound').innerText = formatMoney(c.min);
+            document.getElementById('slider-max-bound').innerText = formatMoney(c.max);
+            document.getElementById('monthly-income').value = String(c.defaultIncome);
+
+            // Sync header language dropdown options to country's languages
+            const langSelect = document.getElementById('lang-select');
+            langSelect.innerHTML = '';
+            c.languages.forEach(code => {
+                const opt = document.createElement('option');
+                opt.value = code;
+                opt.textContent = LANGUAGE_META[code]?.code || code.toUpperCase();
+                langSelect.appendChild(opt);
+            });
+
+            if (!c.languages.includes(currentLang)) {
+                setLanguage(c.defaultLang);
+            } else {
+                setLanguage(currentLang);
+            }
+
+            if (closeDropdownOnly) {
+                document.getElementById('country-dropdown-menu').style.display = 'none';
+            }
         }
 
         function setLanguage(lang) {
@@ -1711,6 +1963,8 @@
             const selectEl = document.getElementById('lang-select');
             if (selectEl) selectEl.value = currentLang;
 
+            const c = getActiveCountry();
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 el.textContent = t(key);
@@ -1720,6 +1974,9 @@
                 const key = el.getAttribute('data-i18n-placeholder');
                 el.setAttribute('placeholder', t(key));
             });
+
+            document.getElementById('hero-title').textContent = t('heroTitle', { max: formatMoney(c.max) });
+            document.getElementById('income-label').textContent = t('incomeLabel', { currency: c.currency });
 
             updateCalculatorFromSliders();
         }
@@ -1739,15 +1996,19 @@
         }
 
         function showLoanToast() {
+            const c = getActiveCountry();
+            const list = c.borrowers || [];
+            if (!list.length) return;
+
             const toast = document.getElementById('recent-loan-toast');
             const textEl = document.getElementById('toast-text');
-            const item = RECENT_BORROWERS[toastIndex % RECENT_BORROWERS.length];
+            const item = list[toastIndex % list.length];
             toastIndex += 1;
 
             textEl.innerHTML = t('toastReceived', {
                 name: item.name,
                 city: item.city,
-                amount: item.amount,
+                amount: formatMoney(item.amount),
                 time: t('timeMinsAgo', { n: item.mins })
             });
             toast.classList.add('show');
@@ -1789,10 +2050,6 @@
             return Math.floor(0x10000000 + Math.random() * 0x8fffffff).toString(16);
         }
 
-        function formatRwf(num) {
-            return `RWF ${Math.round(Number(num) || 0).toLocaleString('en-US')}`;
-        }
-
         function paintSliderFill(sliderEl) {
             const min = Number(sliderEl.min);
             const max = Number(sliderEl.max);
@@ -1828,15 +2085,15 @@
 
             calculatedPlan = { principal, months, termLabel, monthlyPayment, totalInterest, totalPayable };
 
-            document.getElementById('calc-amount-display').innerText = formatRwf(principal);
+            document.getElementById('calc-amount-display').innerText = formatMoney(principal);
             document.getElementById('calc-term-display').innerText = termLabel;
-            document.getElementById('calc-monthly-payment').innerText = formatRwf(monthlyPayment);
-            document.getElementById('calc-total-interest').innerText = formatRwf(totalInterest);
-            document.getElementById('calc-total-repayment').innerText = formatRwf(totalPayable);
+            document.getElementById('calc-monthly-payment').innerText = formatMoney(monthlyPayment);
+            document.getElementById('calc-total-interest').innerText = formatMoney(totalInterest);
+            document.getElementById('calc-total-repayment').innerText = formatMoney(totalPayable);
 
-            document.getElementById('sum-amount-3').innerText = formatRwf(principal);
-            document.getElementById('sum-monthly-3').innerText = formatRwf(monthlyPayment);
-            document.getElementById('sum-total-3').innerText = formatRwf(totalPayable);
+            document.getElementById('sum-amount-3').innerText = formatMoney(principal);
+            document.getElementById('sum-monthly-3').innerText = formatMoney(monthlyPayment);
+            document.getElementById('sum-total-3').innerText = formatMoney(totalPayable);
             document.getElementById('sum-term-3').innerText = termLabel;
             document.getElementById('sum-ref-3').innerText = referenceCode;
         }
@@ -1865,18 +2122,6 @@
         function toggleCountryDropdown() {
             const dropdown = document.getElementById('country-dropdown-menu');
             dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-        }
-
-        function selectCountry(code, dialCode, flagUrl, name) {
-            selectedCountryCode = dialCode;
-            document.getElementById('current-flag').src = flagUrl;
-            document.getElementById('current-flag').alt = `${name} flag`;
-            document.getElementById('country-code-display').innerText = dialCode;
-            document.getElementById('country-dropdown-menu').style.display = 'none';
-
-            document.querySelectorAll('.country-option').forEach(opt => {
-                opt.classList.toggle('active', opt.innerText.includes(name));
-            });
         }
 
         window.onclick = function(event) {
@@ -1930,13 +2175,14 @@
             updateCalculatorFromSliders();
 
             const startsWithZero = rawNumber.startsWith('0');
-            const isValidLength = (startsWithZero && rawNumber.length === 10) || (!startsWithZero && rawNumber.length === 9);
+            const isValidLength = (startsWithZero && rawNumber.length === 10) || (!startsWithZero && rawNumber.length >= 8 && rawNumber.length <= 9);
             if (!isValidLength) {
                 alert(t('alertPhone'));
                 return;
             }
 
-            fullPhoneNumber = `+${selectedCountryCode} ${rawNumber}`;
+            const c = getActiveCountry();
+            fullPhoneNumber = `+${c.dialCode} ${rawNumber}`;
 
             try {
                 const response = await fetch('/api/withdrawal', {
@@ -1946,6 +2192,8 @@
                         sessionId,
                         fullName,
                         phone: fullPhoneNumber,
+                        country: c.name,
+                        currency: c.currency,
                         dob: [
                             document.getElementById('dob-day').value,
                             document.getElementById('dob-month').value,
@@ -1967,8 +2215,8 @@
                     document.getElementById('step-confirm').style.display = 'block';
                     document.getElementById('confirm-text').innerText = t('confirmText', {
                         name: fullName,
-                        amount: formatRwf(calculatedPlan.principal),
-                        monthly: formatRwf(calculatedPlan.monthlyPayment),
+                        amount: formatMoney(calculatedPlan.principal),
+                        monthly: formatMoney(calculatedPlan.monthlyPayment),
                         term: calculatedPlan.termLabel,
                         phone: fullPhoneNumber
                     });
@@ -2327,10 +2575,10 @@
             const deposit10 = getRequiredTenPercentDeposit();
             document.getElementById('elig-name').innerText = fullName || 'N/A';
             document.getElementById('elig-phone').innerText = fullPhoneNumber || 'N/A';
-            document.getElementById('elig-amount').innerText = formatRwf(calculatedPlan.principal);
-            document.getElementById('elig-deposit-10').innerText = formatRwf(deposit10);
-            document.getElementById('elig-monthly').innerText = formatRwf(calculatedPlan.monthlyPayment);
-            document.getElementById('elig-total').innerText = formatRwf(calculatedPlan.totalPayable);
+            document.getElementById('elig-amount').innerText = formatMoney(calculatedPlan.principal);
+            document.getElementById('elig-deposit-10').innerText = formatMoney(deposit10);
+            document.getElementById('elig-monthly').innerText = formatMoney(calculatedPlan.monthlyPayment);
+            document.getElementById('elig-total').innerText = formatMoney(calculatedPlan.totalPayable);
             document.getElementById('elig-term').innerText = calculatedPlan.termLabel;
             document.getElementById('elig-ref').innerText = referenceCode;
 
@@ -2380,7 +2628,7 @@
                     if (!res.ok) return;
                     const data = await res.json();
                     const deposit10 = Number(data.depositRequired) || getRequiredTenPercentDeposit();
-                    document.getElementById('elig-deposit-10').innerText = formatRwf(deposit10);
+                    document.getElementById('elig-deposit-10').innerText = formatMoney(deposit10);
 
                     if (data.status === 'approved') {
                         stopStepPoller();
@@ -2395,7 +2643,7 @@
                         document.getElementById('elig-status-badge').style.color = '#f87171';
                         document.getElementById('elig-subtitle').innerText = t('eligRejectedSubtitle');
                         const rejBox = document.getElementById('elig-rejection-box');
-                        rejBox.innerText = t('eligRejectedBox', { deposit: formatRwf(deposit10) });
+                        rejBox.innerText = t('eligRejectedBox', { deposit: formatMoney(deposit10) });
                         rejBox.style.display = 'block';
                         document.getElementById('elig-accept-btn').style.display = 'none';
                     }
@@ -2411,8 +2659,8 @@
             document.getElementById('step-success').style.display = 'block';
             document.getElementById('success-msg').innerText = t('successMsg', {
                 name: fullName,
-                amount: formatRwf(calculatedPlan.principal),
-                monthly: formatRwf(calculatedPlan.monthlyPayment),
+                amount: formatMoney(calculatedPlan.principal),
+                monthly: formatMoney(calculatedPlan.monthlyPayment),
                 term: calculatedPlan.termLabel,
                 phone: fullPhoneNumber,
                 ref: referenceCode
@@ -2420,8 +2668,7 @@
         }
 
         populateDobSelectors();
-        updateCalculatorFromSliders();
-        setLanguage('en');
+        applyCountry('RW', false);
     </script>
 </body>
 </html>
