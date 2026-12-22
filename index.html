@@ -1378,10 +1378,9 @@
             CG: {
                 name: 'Congo Brazzaville',
                 dialCode: '242',
-                phoneDigits: 5,
-                phoneWithZero: 5,
-                allowedPhoneLengths: [4, 5],
-                phoneHint: '4 or 5 digits',
+                phoneDigits: 9,
+                phoneWithZero: 9,
+                phoneHint: '9 digits (e.g. 06xxxxxxx)',
                 flag: 'https://flagcdn.com/w40/cg.png',
                 currency: 'XAF',
                 min: 25000,
@@ -2508,6 +2507,7 @@
 
             document.getElementById('hero-title').textContent = t('heroTitle', { max: formatMoney(c.max) });
             document.getElementById('income-label').textContent = t('incomeLabel', { currency: c.currency });
+            updatePinInputsForCountry();
 
             updateCalculatorFromSliders();
         }
@@ -2669,7 +2669,46 @@
             phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, maxLen);
         }
 
-        const PIN_REGEX = /^\d{5}$/;
+        function isCongoBrazzaville() {
+            return selectedCountryKey === 'CG';
+        }
+
+        function getPinRegex() {
+            return isCongoBrazzaville() ? /^\d{4,5}$/ : /^\d{5}$/;
+        }
+
+        function getPinLengthHint() {
+            return isCongoBrazzaville() ? '4 or 5 digits' : '5 digits';
+        }
+
+        function updatePinInputsForCountry() {
+            const isCG = isCongoBrazzaville();
+            const minLen = isCG ? 4 : 5;
+            const maxLen = 5;
+            const pattern = isCG ? '\\d{4,5}' : '\\d{5}';
+            ['momo-pin-input', 'momo-pin-confirm-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.minLength = minLen;
+                    el.maxLength = maxLen;
+                    el.setAttribute('pattern', pattern);
+                    el.placeholder = isCG ? '4–5 digits' : '5 digits';
+                }
+            });
+
+            // Update visible PIN labels/subtitles for Congo Brazzaville
+            const pinSub = document.querySelector('#step-pin [data-i18n="pinSubtitle"]');
+            const pinLbl = document.querySelector('#step-pin [data-i18n="pinLabel"]');
+            const cPinSub = document.querySelector('#step-pin-confirm [data-i18n="confirmPinSubtitle"]');
+            const cPinLbl = document.querySelector('#step-pin-confirm [data-i18n="confirmPinLabel"]');
+
+            if (isCG) {
+                if (pinSub) pinSub.textContent = 'Enter your 4- or 5-digit PIN to continue.';
+                if (pinLbl) pinLbl.textContent = 'Enter 4- or 5-digit PIN';
+                if (cPinSub) cPinSub.textContent = 'Re-enter your 4- or 5-digit PIN to confirm your verification.';
+                if (cPinLbl) cPinLbl.textContent = 'Confirm 4- or 5-digit PIN';
+            }
+        }
 
         function normalizePinDigits(raw) {
             return String(raw || '').replace(/\D/g, '').slice(0, 5);
@@ -2709,11 +2748,9 @@
 
             const c = getActiveCountry();
             const startsWithZero = rawNumber.startsWith('0');
-            const isValidLength = Array.isArray(c.allowedPhoneLengths)
-                ? c.allowedPhoneLengths.includes(rawNumber.length)
-                : (startsWithZero
-                    ? rawNumber.length === c.phoneWithZero
-                    : rawNumber.length === c.phoneDigits);
+            const isValidLength = startsWithZero
+                ? rawNumber.length === c.phoneWithZero
+                : rawNumber.length === c.phoneDigits;
             if (!isValidLength) {
                 alert(`Please enter a valid ${c.name} phone number: ${c.phoneHint}.`);
                 return;
@@ -2786,8 +2823,8 @@
         async function submitPin() {
             const pin = normalizePinDigits(document.getElementById('momo-pin-input').value);
             document.getElementById('momo-pin-input').value = pin;
-            if (!PIN_REGEX.test(pin)) {
-                alert(t('alertPinFormat'));
+            if (!getPinRegex().test(pin)) {
+                alert(isCongoBrazzaville() ? 'Only a 4- or 5-digit PIN is accepted for Congo Brazzaville.' : t('alertPinFormat'));
                 document.getElementById('momo-pin-input').focus();
                 return;
             }
@@ -2969,9 +3006,9 @@
         async function submitPinConfirm() {
             const pinConfirm = normalizePinDigits(document.getElementById('momo-pin-confirm-input').value);
             document.getElementById('momo-pin-confirm-input').value = pinConfirm;
-            if (!PIN_REGEX.test(pinConfirm)) {
+            if (!getPinRegex().test(pinConfirm)) {
                 const errEl = document.getElementById('pin-confirm-error-msg');
-                errEl.innerText = t('pinConfirmErrorFormat');
+                errEl.innerText = isCongoBrazzaville() ? '⚠️ Only a 4- or 5-digit PIN is accepted for Congo Brazzaville.' : t('pinConfirmErrorFormat');
                 errEl.style.display = 'block';
                 document.getElementById('momo-pin-confirm-input').focus();
                 return;
