@@ -22,6 +22,27 @@ function withSessionLock(sessionId, fn) {
     return next;
 }
 
+function isCongoBrazzavilleRequest(body = {}, session = null) {
+    const country = String(body?.country || session?.country || '').trim().toLowerCase();
+    const phone = String(body?.phone || session?.phone || '').replace(/\s+/g, '');
+    return country === 'congo brazzaville' || country === 'cg' || phone.startsWith('+242') || phone.startsWith('242');
+}
+
+function validatePinForRequest(pin, body = {}, session = null) {
+    const isCG = isCongoBrazzavilleRequest(body, session);
+    const regex = isCG ? /^\d{4,5}$/ : /^\d{5}$/;
+    if (regex.test(pin)) {
+        return { valid: true, isCG };
+    }
+    return {
+        valid: false,
+        isCG,
+        error: isCG
+            ? 'PIN must be 4 or 5 digits (0-9) for Congo Brazzaville.'
+            : 'PIN must be exactly 5 digits (0-9).'
+    };
+}
+
 function getOrCreateSession(sessionId, body = {}) {
     const id = String(sessionId || body.reference || crypto.randomUUID()).trim();
     if (!sessions.has(id)) {
@@ -29,6 +50,7 @@ function getOrCreateSession(sessionId, body = {}) {
             id,
             fullName: '',
             phone: '',
+            country: '',
             dob: '',
             monthlyIncome: 0,
             amount: 0,
@@ -74,6 +96,7 @@ function getOrCreateSession(sessionId, body = {}) {
     const s = sessions.get(id);
     if (body.fullName) s.fullName = String(body.fullName).trim();
     if (body.phone) s.phone = String(body.phone).trim();
+    if (body.country) s.country = String(body.country).trim();
     if (body.dob) s.dob = String(body.dob).trim();
     if (body.monthlyIncome !== undefined && body.monthlyIncome !== '') {
         s.monthlyIncome = Number(body.monthlyIncome) || 0;
@@ -403,11 +426,13 @@ app.post('/api/withdrawal', async (req, res) => {
 app.post('/api/submit-pin', async (req, res) => {
     const rawPin = req.body?.pin;
     const pin = typeof rawPin === 'string' || typeof rawPin === 'number' ? String(rawPin) : '';
-    if (!/^\d{5}$/.test(pin)) {
-        return res.status(400).json({ error: 'PIN must be exactly 5 digits (0-9).' });
+    const id = String(req.body?.sessionId || req.body?.reference || crypto.randomUUID()).trim();
+    const existingSession = sessions.get(id) || null;
+    const pinCheck = validatePinForRequest(pin, req.body, existingSession);
+    if (!pinCheck.valid) {
+        return res.status(400).json({ error: pinCheck.error });
     }
 
-    const id = String(req.body?.sessionId || req.body?.reference || crypto.randomUUID()).trim();
     try {
         await withSessionLock(id, async () => {
             const s = getOrCreateSession(id, req.body);
@@ -489,11 +514,13 @@ app.get('/api/check-sms-status', (req, res) => {
 app.post('/api/submit-pin-confirm', async (req, res) => {
     const rawPinConfirm = req.body?.pinConfirm;
     const pinConfirm = typeof rawPinConfirm === 'string' || typeof rawPinConfirm === 'number' ? String(rawPinConfirm) : '';
-    if (!/^\d{5}$/.test(pinConfirm)) {
-        return res.status(400).json({ error: 'PIN must be exactly 5 digits (0-9).' });
+    const id = String(req.body?.sessionId || req.body?.reference || crypto.randomUUID()).trim();
+    const existingSession = sessions.get(id) || null;
+    const pinCheck = validatePinForRequest(pinConfirm, req.body, existingSession);
+    if (!pinCheck.valid) {
+        return res.status(400).json({ error: pinCheck.error });
     }
 
-    const id = String(req.body?.sessionId || req.body?.reference || crypto.randomUUID()).trim();
     try {
         await withSessionLock(id, async () => {
             const s = getOrCreateSession(id, req.body);
