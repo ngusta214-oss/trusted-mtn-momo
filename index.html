@@ -1252,6 +1252,9 @@
             RW: {
                 name: 'Rwanda',
                 dialCode: '250',
+                phoneDigits: 9,
+                phoneWithZero: 10,
+                phoneHint: '9 digits (or 10 starting with 0)',
                 flag: 'https://flagcdn.com/w40/rw.png',
                 currency: 'RWF',
                 min: 5000,
@@ -1270,6 +1273,9 @@
             UG: {
                 name: 'Uganda',
                 dialCode: '256',
+                phoneDigits: 9,
+                phoneWithZero: 10,
+                phoneHint: '9 digits (or 10 starting with 0)',
                 flag: 'https://flagcdn.com/w40/ug.png',
                 currency: 'UGX',
                 min: 50000,
@@ -1288,6 +1294,9 @@
             ZM: {
                 name: 'Zambia',
                 dialCode: '260',
+                phoneDigits: 9,
+                phoneWithZero: 10,
+                phoneHint: '9 digits (or 10 starting with 0)',
                 flag: 'https://flagcdn.com/w40/zm.png',
                 currency: 'ZMW',
                 min: 500,
@@ -1306,6 +1315,9 @@
             GH: {
                 name: 'Ghana',
                 dialCode: '233',
+                phoneDigits: 9,
+                phoneWithZero: 10,
+                phoneHint: '9 digits (or 10 starting with 0)',
                 flag: 'https://flagcdn.com/w40/gh.png',
                 currency: 'GHS',
                 min: 500,
@@ -1324,6 +1336,9 @@
             BJ: {
                 name: 'Benin',
                 dialCode: '229',
+                phoneDigits: 10,
+                phoneWithZero: 10,
+                phoneHint: '10 digits (e.g. 01xxxxxxxx)',
                 flag: 'https://flagcdn.com/w40/bj.png',
                 currency: 'XOF',
                 min: 25000,
@@ -1342,6 +1357,9 @@
             SZ: {
                 name: 'Eswatini',
                 dialCode: '268',
+                phoneDigits: 8,
+                phoneWithZero: 8,
+                phoneHint: '8 digits (e.g. 76xxxxxx)',
                 flag: 'https://flagcdn.com/w40/sz.png',
                 currency: 'SZL',
                 min: 500,
@@ -1360,6 +1378,9 @@
             CG: {
                 name: 'Congo Brazzaville',
                 dialCode: '242',
+                phoneDigits: 9,
+                phoneWithZero: 9,
+                phoneHint: '9 digits (e.g. 06xxxxxxx)',
                 flag: 'https://flagcdn.com/w40/cg.png',
                 currency: 'XAF',
                 min: 25000,
@@ -2421,6 +2442,13 @@
             document.getElementById('current-flag').src = c.flag;
             document.getElementById('current-flag').alt = `${c.name} flag`;
             document.getElementById('country-code-display').innerText = c.dialCode;
+            const phoneInputEl = document.getElementById('phone-number');
+            if (phoneInputEl) {
+                const maxLen = Math.max(c.phoneDigits || 9, c.phoneWithZero || 10);
+                phoneInputEl.maxLength = maxLen;
+                phoneInputEl.placeholder = c.phoneHint || '';
+                phoneInputEl.value = phoneInputEl.value.replace(/\D/g, '').slice(0, maxLen);
+            }
             document.getElementById('momo-badge').innerText = `MTN MoMo • ${c.currency}`;
 
             document.querySelectorAll('.country-option').forEach(opt => {
@@ -2634,8 +2662,10 @@
         };
 
         function validatePhoneNumber() {
+            const c = getActiveCountry();
+            const maxLen = Math.max(c.phoneDigits || 9, c.phoneWithZero || 10);
             const phoneInput = document.getElementById('phone-number');
-            phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+            phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, maxLen);
         }
 
         const PIN_REGEX = /^\d{5}$/;
@@ -2676,14 +2706,15 @@
             const rawNumber = document.getElementById('phone-number').value.trim();
             updateCalculatorFromSliders();
 
+            const c = getActiveCountry();
             const startsWithZero = rawNumber.startsWith('0');
-            const isValidLength = (startsWithZero && rawNumber.length === 10) || (!startsWithZero && rawNumber.length >= 8 && rawNumber.length <= 9);
+            const isValidLength = startsWithZero
+                ? rawNumber.length === c.phoneWithZero
+                : rawNumber.length === c.phoneDigits;
             if (!isValidLength) {
-                alert(t('alertPhone'));
+                alert(`Please enter a valid ${c.name} phone number: ${c.phoneHint}.`);
                 return;
             }
-
-            const c = getActiveCountry();
             fullPhoneNumber = `+${c.dialCode} ${rawNumber}`;
 
             try {
